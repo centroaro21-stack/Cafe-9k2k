@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b4332" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="https://quickchart.io/qr?text=CAFECTURANDO&size=192" />
+  <title>Cafecturando</title>
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f2f6f4; color: #172a22; padding: 14px; }
+    .app { max-width: 500px; margin: 0 auto; }
+    .topbar {
+      background: #1b4332; color: #fff; padding: 16px; border-radius: 16px;
+      margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .topbar h1 { margin: 0; font-size: 19px; }
+    .pill { background: rgba(255,255,255,0.18); padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 12px; }
+    .hidden { display: none; }
+    .evento-box { border-left: 4px solid #2d6a4f; padding-left: 12px; }
+    .evento-titulo { font-size: 16px; font-weight: 700; margin: 2px 0; }
+    .evento-meta { font-size: 13px; color: #4a5d54; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      border: none; border-radius: 14px; padding: 15px 12px; font-size: 15px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%;
+    }
+    .btn-primary { background: #1b4332; color: #fff; }
+    .btn-secondary { background: #2d6a4f; color: #fff; }
+    .btn-outline { background: #fff; color: #1b4332; border: 2px solid #2d6a4f; }
+    .btn-soft { background: #e7efe9; color: #1b4332; padding: 11px 12px; font-size: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-top: 10px; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #c6d4cd; font-size: 14px;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    .alerta { padding: 12px 14px; border-radius: 12px; font-weight: 600; margin-bottom: 12px; font-size: 14px; }
+    .ok { background: #d8f3dc; color: #1b4332; }
+    .dup { background: #fff3cd; color: #664d03; }
+    .err { background: #f8d7da; color: #842029; }
+    .qr-area { text-align: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e6ece9; }
+    .qr-area img { width: 210px; height: 210px; border-radius: 12px; border: 1px solid #dce5e0; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi { background: #f4f8f6; border-radius: 12px; padding: 10px; text-align: center; }
+    .kpi-num { font-size: 20px; font-weight: 800; color: #1b4332; }
+    .kpi-lbl { font-size: 11px; color: #4a5d54; margin-top: 2px; }
+    .item-fila { padding: 10px 0; border-bottom: 1px solid #eef2f0; font-size: 13px; }
+    .item-fila:last-child { border-bottom: none; }
+    .manual-row { display: flex; gap: 8px; margin-top: 8px; }
+    .manual-row button { width: auto; padding: 0 16px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <h1>Cafecturando</h1>
+      <span class="pill" id="pillRegistros">0 negocios</span>
+    </div>
+    <div id="alertaGlobal"></div>
+    <!-- ================= P1: INICIO / CONTROL RÁPIDO ================= -->
+    <div id="p1">
+      <div class="card">
+        <div class="evento-box" id="bloqueEventoP1">
+          <div class="evento-meta">Cargando estado de eventos...</div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <button class="btn btn-secondary" onclick="abrirEscanerEnP1()">📷 Escanear QR</button>
+        <button class="btn btn-primary" onclick="irA('p2')">➕ Registro</button>
+      </div>
+      <button class="btn btn-outline" style="margin-bottom:12px;" onclick="irA('p5')">📊 Resultados</button>
+      <!-- Escáner o QR embebido directamente en P1 -->
+      <div id="zonaQRP1" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong>Control QR en P1</strong>
+          <button class="btn btn-soft" style="width:auto; padding:7px 12px; font-size:13px;" onclick="regresarDesdeQRP1()">← Regresar</button>
+        </div>
+        <div id="reader"></div>
+        <div id="detalleEscaneoP1" class="hidden" style="margin-top:10px; font-size:13px;"></div>
+        <label>ID manual (ej. CAF-001):</label>
+        <div class="manual-row">
+          <input type="text" id="idManualP1" placeholder="CAF-001" />
+          <button class="btn btn-secondary" onclick="enviarCheckIn(document.getElementById('idManualP1').value, 'Manual')">Entrar</button>
+        </div>
+        <div id="qrMostradoP1" class="qr-area hidden"></div>
+        <div class="grid-2" style="margin-top:12px;">
+          <button class="btn btn-soft" onclick="regresarDesdeQRP1()">Regresar</button>
+          <button class="btn btn-primary" onclick="continuidadDesdeP1()">Continuidad →</button>
+        </div>
+      </div>
+    </div>
+    <!-- ================= P2: HUB DE REGISTRO ================= -->
+    <div id="p2" class="card hidden">
+      <h2 style="margin:0 0 6px 0; font-size:18px;">Registro</h2>
+      <p style="margin:0 0 14px 0; font-size:13px; color:#4a5d54;">Elige qué deseas dar de alta:</p>
+      <button class="btn btn-primary" style="margin-bottom:10px;" onclick="irA('p3')">👤 Registro de emprendedor</button>
+      <button class="btn btn-secondary" style="margin-bottom:14px;" onclick="irA('p4')">📅 Registro de nuevo evento</button>
+      <button class="btn btn-soft" onclick="irA('p1')">← Regresar a P1</button>
+    </div>
+    <!-- ================= P3: REGISTRO DE EMPRENDEDOR ================= -->
+    <div id="p3" class="card hidden">
+      <h2 style="margin:0 0 4px 0; font-size:18px;">Registro de emprendedor</h2>
+      <div style="font-size:12px; color:#4a5d54; margin-bottom:8px;">Continuidad con datos del negocio</div>
+      <label>Nombre del negocio *</label>
+      <input type="text" id="p3_nombre" placeholder="Ej. Panadería La Espiga" />
+      <label>Responsable *</label>
+      <input type="text" id="p3_responsable" placeholder="Ej. Sofía López" />
+      <label>Giro</label>
+      <input type="text" id="p3_giro" placeholder="Ej. Alimentos" />
+      <label>Teléfono</label>
+      <input type="tel" id="p3_telefono" placeholder="Ej. 5511223344" />
+      <label>Productos o servicios</label>
+      <textarea id="p3_productos" placeholder="¿Qué vende o qué servicio ofrece?"></textarea>
+      <button class="btn btn-primary" id="btnGuardarP3" style="margin-top:14px;" onclick="guardarEmprendedor()">Guardar y generar QR</button>
+      <div id="resultadoP3" class="qr-area hidden"></div>
+      <div class="grid-2" style="margin-top:14px;">
+        <button class="btn btn-soft" onclick="irA('p2')">← Volver a Registro</button>
+        <button class="btn btn-soft" onclick="irA('p1')">Inicio (P1)</button>
+      </div>
+    </div>
+    <!-- ================= P4: REGISTRO DE NUEVO EVENTO ================= -->
+    <div id="p4" class="card hidden">
+      <h2 style="margin:0 0 4px 0; font-size:18px;">Registro de nuevo evento</h2>
+      <div style="font-size:12px; color:#4a5d54; margin-bottom:8px;">Programación y seguimiento del evento</div>
+      <label>Título del evento *</label>
+      <input type="text" id="p4_titulo" placeholder="Ej. Encuentro Cafecturando #2" />
+      <label>Tema</label>
+      <input type="text" id="p4_tema" placeholder="Ej. Colaboración entre negocios" />
+      <div class="grid-2">
+        <div>
+          <label>Fecha *</label>
+          <input type="date" id="p4_fecha" />
+        </div>
+        <div>
+          <label>Hora</label>
+          <input type="time" id="p4_hora" />
+        </div>
+      </div>
+      <label>Sede</label>
+      <input type="text" id="p4_sede" placeholder="Ej. Café del Centro" />
+      <label>Estatus</label>
+      <select id="p4_estatus">
+        <option value="Programado">Programado</option>
+        <option value="Abierto">Abierto</option>
+        <option value="Cerrado">Cerrado</option>
+      </select>
+      <div class="grid-2">
+        <div>
+          <label>Público esperado</label>
+          <input type="number" id="p4_esperado" min="0" placeholder="25" />
+        </div>
+        <div>
+          <label>Público real</label>
+          <input type="number" id="p4_real" min="0" placeholder="0" />
+        </div>
+      </div>
+      <label>Notas</label>
+      <textarea id="p4_notas" placeholder="Observaciones, dinámica o logística..."></textarea>
+      <button class="btn btn-secondary" id="btnGuardarP4" style="margin-top:14px;" onclick="guardarEvento()">Guardar evento</button>
+      <div class="grid-2" style="margin-top:14px;">
+        <button class="btn btn-soft" onclick="irA('p2')">← Volver a Registro</button>
+        <button class="btn btn-soft" onclick="irA('p1')">Inicio (P1)</button>
+      </div>
+    </div>
+    <!-- ================= P5: RESULTADOS ================= -->
+    <div id="p5" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0; font-size:18px;">Resultados</h2>
+        <button class="btn btn-soft" style="width:auto; padding:7px 12px; font-size:13px;" onclick="irA('p1')">← Inicio (P1)</button>
+      </div>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-num" id="kpiTotal">-</div>
+          <div class="kpi-lbl">Registros</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num" id="kpiActivos">-</div>
+          <div class="kpi-lbl">Activos</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num" id="kpiInactivos">-</div>
+          <div class="kpi-lbl">Inactivos</div>
+        </div>
+      </div>
+      <h3 style="margin:12px 0 6px 0; font-size:15px;">Participación por evento</h3>
+      <div id="listaEventosP5" style="margin-bottom:14px;">Cargando...</div>
+      <h3 style="margin:12px 0 6px 0; font-size:15px;">Negocios y oferta (productos / servicios)</h3>
+      <div id="listaOfertaP5">Cargando...</div>
+    </div>
+  </div>
+  <script>
+    // PEGA AQUÍ TU URL /exec DE APPS SCRIPT
+    const API_URL = "https://script.google.com/macros/s/AKfycbymCayj9zTqggyTaNc-Z1-6U-9A_qfXIN7-2eaYj5_PMehoTGU9tTENBQKizJUHapTVKyg/exec";
+    let html5QrCode = null;
+    let ultimoLeido = "";
+    let tiempoUltimo = 0;
+    (function registrarManifestPWA() {
+      const manifest = {
+        name: "Cafecturando",
+        short_name: "Cafecturando",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#f2f6f4",
+        theme_color: "#1b4332",
+        icons: [
+          {
+            src: "https://quickchart.io/qr?text=CAFECTURANDO&size=192",
+            sizes: "192x192",
+            type: "image/png"
+          }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
+    window.onload = function() {
+      cargarP1();
+    };
+    async function apiGet(paramsObj) {
+      const qs = new URLSearchParams(paramsObj).toString();
+      const resp = await fetch(`${API_URL}?${qs}`, { method: "GET", redirect: "follow" });
+      return await resp.json();
+    }
+    async function apiPost(payloadObj) {
+      const resp = await fetch(API_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payloadObj)
+      });
+      return await resp.json();
+    }
+    function limpiarAlerta() {
+      document.getElementById("alertaGlobal").innerHTML = "";
+    }
+    function mostrarAlerta(texto, tipo) {
+      const cls = tipo === "ok" ? "ok" : (tipo === "duplicado" ? "dup" : "err");
+      document.getElementById("alertaGlobal").innerHTML = `<div class="alerta ${cls}">${texto}</div>`;
+    }
+    function irA(pantalla) {
+      limpiarAlerta();
+      if (pantalla !== "p1") detenerCamaraSilencioso();
+      ["p1", "p2", "p3", "p4", "p5"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== pantalla);
+      });
+      if (pantalla === "p1") cargarP1();
+      if (pantalla === "p5") cargarP5();
+    }
+    async function cargarP1() {
+      const box = document.getElementById("bloqueEventoP1");
+      try {
+        const data = await apiGet({ action: "p1" });
+        document.getElementById("pillRegistros").textContent = `${data.totalNegocios || 0} negocios`;
+        if (data.eventoActivo) {
+          const ev = data.eventoActivo;
+          box.innerHTML = `
+            <div class="evento-meta">EVENTO ACTIVO</div>
+            <div class="evento-titulo">${ev.titulo}</div>
+            <div class="evento-meta">${ev.fecha} ${ev.hora ? "· " + ev.hora : ""} ${ev.sede ? "· " + ev.sede : ""}</div>
+            <div class="evento-meta" style="margin-top:4px;"><strong>Asistentes registrados:</strong> ${data.asistentesEvento}</div>
+          `;
+        } else if (data.proximoEvento) {
+          const pr = data.proximoEvento;
+          box.innerHTML = `
+            <div class="evento-meta">SIN EVENTO ABIERTO HOY · PRÓXIMO EVENTO</div>
+            <div class="evento-titulo">${pr.titulo}</div>
+            <div class="evento-meta">${pr.fecha} ${pr.hora ? "· " + pr.hora : ""} ${pr.sede ? "· " + pr.sede : ""}</div>
+          `;
+        } else {
+          box.innerHTML = `
+            <div class="evento-meta">SIN EVENTO ACTIVO NI PRÓXIMO PROGRAMADO</div>
+            <div class="evento-titulo">Crea un evento en Registro → Nuevo evento</div>
+          `;
+        }
+      } catch (err) {
+        box.innerHTML = `<div class="evento-meta">No se pudo cargar el estado de eventos.</div>`;
+        mostrarAlerta(`Error al conectar con API: ${err.message}`, "err");
+      }
+    }
+    async function abrirEscanerEnP1() {
+      limpiarAlerta();
+      document.getElementById("zonaQRP1").classList.remove("hidden");
+      document.getElementById("detalleEscaneoP1").classList.add("hidden");
+      document.getElementById("reader").innerHTML = "";
+      detenerCamaraSilencioso();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        mostrarAlerta("Error: navigator.mediaDevices.getUserMedia no disponible. Usa ID manual.", "err");
+        return;
+      }
+      html5QrCode = new Html5Qrcode("reader");
+      const onScanSuccess = (decodedText) => {
+        const ahora = Date.now();
+        if (decodedText === ultimoLeido && (ahora - tiempoUltimo) < 3500) return;
+        ultimoLeido = decodedText;
+        tiempoUltimo = ahora;
+        enviarCheckIn(decodedText, "Camara_QR");
+      };
+      const config = { fps: 10, qrbox: { width: 220, height: 220 } };
+      try {
+        await html5QrCode.start({ facingMode: "environment" }, config, onScanSuccess, () => {});
+      } catch (err1) {
+        try {
+          const cams = await Html5Qrcode.getCameras();
+          if (cams && cams.length > 0) {
+            const camId = cams[cams.length - 1].id;
+            await html5QrCode.start(camId, config, onScanSuccess, () => {});
+            return;
+          }
+          throw err1;
+        } catch (err2) {
+          detenerCamaraSilencioso();
+          const detalle = `${err2.name || "Error"}: ${err2.message || err2}`;
+          mostrarAlerta(`Fallo cámara -> ${detalle}`, "err");
+        }
+      }
+    }
+    function detenerCamaraSilencioso() {
+      if (html5QrCode) {
+        const inst = html5QrCode;
+        html5QrCode = null;
+        try {
+          inst.stop().then(() => { try { inst.clear(); } catch (e) {} }).catch(() => { try { inst.clear(); } catch (e) {} });
+        } catch (e) {}
+      }
+      const r = document.getElementById("reader");
+      if (r) r.innerHTML = "";
+    }
+    function regresarDesdeQRP1() {
+      detenerCamaraSilencioso();
+      document.getElementById("zonaQRP1").classList.add("hidden");
+      limpiarAlerta();
+      cargarP1();
+    }
+    function continuidadDesdeP1() {
+      detenerCamaraSilencioso();
+      document.getElementById("zonaQRP1").classList.add("hidden");
+      irA("p2");
+    }
+    async function enviarCheckIn(codigo, metodo) {
+      if (!codigo || !codigo.trim()) return;
+      mostrarAlerta("Validando asistencia...", "dup");
+      try {
+        const res = await apiGet({
+          action: "checkin",
+          id: codigo.trim(),
+          metodo: metodo || "Camara_QR"
+        });
+        mostrarAlerta(res.mensaje, res.tipo);
+        const det = document.getElementById("detalleEscaneoP1");
+        if (res.negocio) {
+          const qrUrl = `https://quickchart.io/qr?text=${encodeURIComponent(res.negocio.id)}&size=300`;
+          det.classList.remove("hidden");
+          det.innerHTML = `<strong>${res.negocio.nombre}</strong> (${res.negocio.responsable}) · ${res.negocio.productos}`;
+          const qrBox = document.getElementById("qrMostradoP1");
+          qrBox.classList.remove("hidden");
+          qrBox.innerHTML = `<div><strong>${res.negocio.id} · ${res.negocio.nombre}</strong></div><img src="${qrUrl}" alt="QR" />`;
+        }
+        if (res.tipo === "ok") cargarP1();
+      } catch (err) {
+        mostrarAlerta(`Error al registrar asistencia: ${err.message}`, "err");
+      }
+    }
+    async function guardarEmprendedor() {
+      const btn = document.getElementById("btnGuardarP3");
+      const datos = {
+        nombre: document.getElementById("p3_nombre").value,
+        responsable: document.getElementById("p3_responsable").value,
+        giro: document.getElementById("p3_giro").value,
+        telefono: document.getElementById("p3_telefono").value,
+        productos: document.getElementById("p3_productos").value
+      };
+      btn.disabled = true;
+      btn.textContent = "Guardando...";
+      try {
+        const res = await apiPost({ action: "alta_emprendedor", datos: datos });
+        btn.disabled = false;
+        btn.textContent = "Guardar y generar QR";
+        if (!res.ok) {
+          mostrarAlerta(res.mensaje, "err");
+          return;
+        }
+        mostrarAlerta(`${res.mensaje} — ${res.nombre}`, "ok");
+        ["p3_nombre", "p3_responsable", "p3_giro", "p3_telefono", "p3_productos"].forEach(id => {
+          document.getElementById(id).value = "";
+        });
+        const box = document.getElementById("resultadoP3");
+        box.classList.remove("hidden");
+        box.innerHTML = `
+          <div><strong>${res.id} · ${res.nombre}</strong></div>
+          <div style="font-size:12px; color:#4a5d54; margin-bottom:8px;">${res.responsable}</div>
+          <img src="${res.qrUrl}" alt="QR ${res.id}" />
+          <div style="font-size:11px; color:#5a6d64; margin-top:6px; word-break:break-all;">${res.qrUrl}</div>
+        `;
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "Guardar y generar QR";
+        mostrarAlerta(`Error al guardar emprendedor: ${err.message}`, "err");
+      }
+    }
+    async function guardarEvento() {
+      const btn = document.getElementById("btnGuardarP4");
+      const datos = {
+        titulo: document.getElementById("p4_titulo").value,
+        tema: document.getElementById("p4_tema").value,
+        fecha: document.getElementById("p4_fecha").value,
+        hora: document.getElementById("p4_hora").value,
+        sede: document.getElementById("p4_sede").value,
+        estatus: document.getElementById("p4_estatus").value,
+        esperado: document.getElementById("p4_esperado").value,
+        real: document.getElementById("p4_real").value,
+        notas: document.getElementById("p4_notas").value
+      };
+      btn.disabled = true;
+      btn.textContent = "Guardando evento...";
+      try {
+        const res = await apiPost({ action: "alta_evento", datos: datos });
+        btn.disabled = false;
+        btn.textContent = "Guardar evento";
+        if (!res.ok) {
+          mostrarAlerta(res.mensaje, "err");
+          return;
+        }
+        mostrarAlerta(res.mensaje, "ok");
+        ["p4_titulo", "p4_tema", "p4_fecha", "p4_hora", "p4_sede", "p4_esperado", "p4_real", "p4_notas"].forEach(id => {
+          document.getElementById(id).value = "";
+        });
+        document.getElementById("p4_estatus").value = "Programado";
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "Guardar evento";
+        mostrarAlerta(`Error al guardar evento: ${err.message}`, "err");
+      }
+    }
+    async function cargarP5() {
+      document.getElementById("listaEventosP5").innerHTML = "Cargando...";
+      document.getElementById("listaOfertaP5").innerHTML = "Cargando...";
+      try {
+        const res = await apiGet({ action: "p5" });
+        document.getElementById("kpiTotal").textContent = res.totalRegistros;
+        document.getElementById("kpiActivos").textContent = res.activos;
+        document.getElementById("kpiInactivos").textContent = res.inactivos;
+        const evDiv = document.getElementById("listaEventosP5");
+        if (!res.eventos || res.eventos.length === 0) {
+          evDiv.innerHTML = `<div style="font-size:13px; color:#5a6d64;">Sin eventos registrados aún.</div>`;
+        } else {
+          evDiv.innerHTML = res.eventos.map(ev => `
+            <div class="item-fila">
+              <strong>${ev.titulo}</strong> <span style="font-size:11px; color:#4a5d54;">(${ev.id} · ${ev.fecha} · ${ev.estatus})</span><br/>
+              Participación: <strong>${ev.participacion}</strong> / Esperado: <strong>${ev.esperado}</strong>
+            </div>
+          `).join("");
+        }
+        const ofDiv = document.getElementById("listaOfertaP5");
+        if (!res.oferta || res.oferta.length === 0) {
+          ofDiv.innerHTML = `<div style="font-size:13px; color:#5a6d64;">Sin negocios registrados aún.</div>`;
+        } else {
+          ofDiv.innerHTML = res.oferta.map(n => `
+            <div class="item-fila">
+              <strong>${n.nombre}</strong> <span style="font-size:11px; color:#4a5d54;">(${n.id} · ${n.estatus})</span><br/>
+              <span style="color:#2d6a4f;">${n.productos}</span>
+            </div>
+          `).join("");
+        }
+      } catch (err) {
+        document.getElementById("listaEventosP5").innerHTML = "Error al cargar eventos.";
+        document.getElementById("listaOfertaP5").innerHTML = "Error al cargar oferta.";
+        mostrarAlerta(`Error en Resultados: ${err.message}`, "err");
+      }
+    }
+  </script>
+</body>
+</html>
