@@ -195,7 +195,7 @@
     </div>
   </div>
   <script>
-    // PEGA AQUÍ TU URL /exec DE APPS SCRIPT
+    // PEGA AQUÍ LA URL /exec DEL CLIENTE (cada cliente tiene la suya)
     const API_URL = "https://script.google.com/macros/s/AKfycbymCayj9zTqgqyTaNc-Z1-6U-9A_qfXIN7-2eaYj5_PMehoTGU9tENBQKizJUhapTVKyg/exec";
     let html5QrCode = null;
     let ultimoLeido = "";
@@ -225,19 +225,45 @@
     window.onload = function() {
       cargarP1();
     };
+    let CLAVE = "";
+    try { CLAVE = localStorage.getItem("cafe_clave") || ""; } catch (e) {}
+    function pedirClave(mensaje) {
+      const v = (window.prompt(mensaje) || "").trim();
+      CLAVE = v;
+      try { localStorage.setItem("cafe_clave", v); } catch (e) {}
+      return v;
+    }
+    async function conClave(hacer) {
+      if (!CLAVE) pedirClave("Ingresa la clave de acceso");
+      let data = await hacer();
+      if (data && data.noAutorizado) {
+        pedirClave("Clave incorrecta. Inténtalo de nuevo");
+        data = await hacer();
+        if (data && data.noAutorizado) {
+          CLAVE = "";
+          try { localStorage.removeItem("cafe_clave"); } catch (e) {}
+          throw new Error("Clave de acceso incorrecta");
+        }
+      }
+      return data;
+    }
     async function apiGet(paramsObj) {
-      const qs = new URLSearchParams(paramsObj).toString();
-      const resp = await fetch(`${API_URL}?${qs}`, { method: "GET", redirect: "follow" });
-      return await resp.json();
+      return await conClave(async () => {
+        const qs = new URLSearchParams({ ...paramsObj, clave: CLAVE }).toString();
+        const resp = await fetch(`${API_URL}?${qs}`, { method: "GET", redirect: "follow" });
+        return await resp.json();
+      });
     }
     async function apiPost(payloadObj) {
-      const resp = await fetch(API_URL, {
-        method: "POST",
-        redirect: "follow",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payloadObj)
+      return await conClave(async () => {
+        const resp = await fetch(API_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ ...payloadObj, clave: CLAVE })
+        });
+        return await resp.json();
       });
-      return await resp.json();
     }
     function limpiarAlerta() {
       document.getElementById("alertaGlobal").innerHTML = "";
