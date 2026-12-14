@@ -82,6 +82,7 @@
           <button class="btn btn-soft" style="width:auto; padding:7px 12px; font-size:13px;" onclick="regresarDesdeQRP1()">← Regresar</button>
         </div>
         <div id="reader"></div>
+        <button class="btn btn-secondary" style="margin-top:10px;" onclick="reanudarEscaner()">Escanear siguiente</button>
         <div id="detalleEscaneoP1" class="hidden" style="margin-top:10px; font-size:13px;"></div>
         <label>ID manual (ej. CAF-001):</label>
         <div class="manual-row">
@@ -200,6 +201,7 @@
     let html5QrCode = null;
     let ultimoLeido = "";
     let tiempoUltimo = 0;
+    let procesandoQR = false;
     (function registrarManifestPWA() {
       const manifest = {
         name: "Cafecturando",
@@ -323,12 +325,19 @@
         return;
       }
       html5QrCode = new Html5Qrcode("reader");
+      procesandoQR = false;
       const onScanSuccess = (decodedText) => {
+        if (procesandoQR) return;
         const ahora = Date.now();
-        if (decodedText === ultimoLeido && (ahora - tiempoUltimo) < 3500) return;
+        if (decodedText === ultimoLeido && (ahora - tiempoUltimo) < 8000) return;
         ultimoLeido = decodedText;
         tiempoUltimo = ahora;
-        enviarCheckIn(decodedText, "Camara_QR");
+        procesandoQR = true;
+        // Congela la cámara mientras se registra y se muestra el resultado
+        try { if (html5QrCode) html5QrCode.pause(true); } catch (e) {}
+        enviarCheckIn(decodedText, "Camara_QR").finally(() => {
+          setTimeout(reanudarEscaner, 3500);
+        });
       };
       const config = { fps: 10, qrbox: { width: 220, height: 220 } };
       try {
@@ -348,6 +357,10 @@
           mostrarAlerta(`Fallo cámara -> ${detalle}`, "err");
         }
       }
+    }
+    function reanudarEscaner() {
+      procesandoQR = false;
+      try { if (html5QrCode) html5QrCode.resume(); } catch (e) {}
     }
     function detenerCamaraSilencioso() {
       if (html5QrCode) {
