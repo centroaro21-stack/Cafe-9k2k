@@ -78,7 +78,7 @@
       <!-- Escáner o QR embebido directamente en P1 -->
       <div id="zonaQRP1" class="card hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <strong>Control QR en P1</strong>
+          <strong>Escanear QR</strong>
           <button class="btn btn-soft" style="width:auto; padding:7px 12px; font-size:13px;" onclick="regresarDesdeQRP1()">← Regresar</button>
         </div>
         <div id="reader"></div>
@@ -101,7 +101,7 @@
       <p style="margin:0 0 14px 0; font-size:13px; color:#4a5d54;">Elige qué deseas dar de alta:</p>
       <button class="btn btn-primary" style="margin-bottom:10px;" onclick="irA('p3')">👤 Registro de emprendedor</button>
       <button class="btn btn-secondary" style="margin-bottom:14px;" onclick="irA('p4')">📅 Registro de nuevo evento</button>
-      <button class="btn btn-soft" onclick="irA('p1')">← Regresar a P1</button>
+      <button class="btn btn-soft" onclick="irA('p1')">← Inicio</button>
     </div>
     <!-- ================= P3: REGISTRO DE EMPRENDEDOR ================= -->
     <div id="p3" class="card hidden">
@@ -121,7 +121,7 @@
       <div id="resultadoP3" class="qr-area hidden"></div>
       <div class="grid-2" style="margin-top:14px;">
         <button class="btn btn-soft" onclick="irA('p2')">← Volver a Registro</button>
-        <button class="btn btn-soft" onclick="irA('p1')">Inicio (P1)</button>
+        <button class="btn btn-soft" onclick="irA('p1')">Inicio</button>
       </div>
     </div>
     <!-- ================= P4: REGISTRO DE NUEVO EVENTO ================= -->
@@ -165,14 +165,14 @@
       <button class="btn btn-secondary" id="btnGuardarP4" style="margin-top:14px;" onclick="guardarEvento()">Guardar evento</button>
       <div class="grid-2" style="margin-top:14px;">
         <button class="btn btn-soft" onclick="irA('p2')">← Volver a Registro</button>
-        <button class="btn btn-soft" onclick="irA('p1')">Inicio (P1)</button>
+        <button class="btn btn-soft" onclick="irA('p1')">Inicio</button>
       </div>
     </div>
     <!-- ================= P5: RESULTADOS ================= -->
     <div id="p5" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h2 style="margin:0; font-size:18px;">Resultados</h2>
-        <button class="btn btn-soft" style="width:auto; padding:7px 12px; font-size:13px;" onclick="irA('p1')">← Inicio (P1)</button>
+        <button class="btn btn-soft" style="width:auto; padding:7px 12px; font-size:13px;" onclick="irA('p1')">← Inicio</button>
       </div>
       <div class="kpis">
         <div class="kpi">
