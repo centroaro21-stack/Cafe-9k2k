@@ -69,7 +69,7 @@
         <img src="./Cafecturando.jpeg" alt="Cafecturando" class="topbar-logo" onerror="this.style.display='none';" />
         <div>
           <h1>Cafecturando</h1>
-          <div id="rolUsuario" style="font-size:12px; opacity:0.9; margin-top:3px;">Modo: Sin sesión</div>
+          <div id="rolUsuario" style="font-size:12px; opacity:0.9; margin-top:3px;">Usuario: Sin sesión</div>
         </div>
       </div>
       <span class="pill" id="pillRegistros">0 personas</span>
@@ -77,7 +77,7 @@
     <div id="alertaGlobal"></div>
 
     <!-- ===== ACCESO ===== -->
-    <div id="pLogin" class="card">
+    <div id="pLogin" class="card hidden">
       <h2 style="margin:0 0 6px; font-size:18px;">Acceso</h2>
       <p class="nota" style="margin:0 0 8px;">Escribe la clave que te dio el equipo.</p>
       <input type="password" id="claveInput" placeholder="Clave de acceso" autocomplete="current-password" />
@@ -105,6 +105,7 @@
         </div>
       </div>
       <button class="btn btn-soft" style="margin-top:4px;" onclick="cerrarSesion(false)">Cambiar usuario</button>
+      <p class="nota" style="text-align:center;" id="versionApp">v1.1</p>
     </div>
 
     <!-- ===== ESCÁNER ===== -->
@@ -217,7 +218,9 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwvUReLQIRYhuFwVRdfq-cD3C56vltB_T49oizSh_yeLJGfRrk4c76kV7lnKTzbi9ap/exec";
+    // PEGA AQUÍ LA URL /exec DEL CLIENTE (cada cliente tiene la suya)
+    const API_URL = "https://script.google.com/macros/s/AKfycbwvUReLQIRYhuFwVRdfqcD3C56vltB_T49oizSh_yeLJGfRrk4c76kV7lnKTzbi9ap/exec";
+    // Enlace al aviso de privacidad (opcional). Ej. "https://..."
     const AVISO_URL = "https://centroaro21-stack.github.io/Cafe-9k2k/aviso.html";
 
     const PANTALLAS = ["pLogin", "p1", "pEscaner", "pEntrada", "pBuscar", "pRegistro", "pActualizar", "pEvento", "pResultados"];
@@ -227,19 +230,14 @@
     let LISTAS = null;
     let html5QrCode = null, ultimoLeido = "", tiempoUltimo = 0, procesandoQR = false;
     const $ = id => document.getElementById(id);
-    const esc = s => String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[c]));
+    const esc = s => String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
     (function registrarManifestPWA() {
       try {
-        const manifest = {
-          name: "Cafecturando",
-          short_name: "Cafecturando",
-          start_url: "./Index_plantilla.html",
-          display: "standalone",
-          background_color: "#f2f6f4",
-          theme_color: "#1b4332",
-          icons: [{ src: "./Cafecturando.jpeg", sizes: "192x192", type: "image/jpeg" }]
-        };
+        const base = location.origin + location.pathname;
+        const manifest = { name: "Cafecturando", short_name: "Cafecturando", start_url: base, scope: location.origin + location.pathname.replace(/[^/]*$/, ""),
+          display: "standalone", background_color: "#f2f6f4", theme_color: "#1b4332",
+          icons: [{ src: new URL("Cafecturando.jpeg", location.href).href, sizes: "192x192", type: "image/jpeg" }] };
         const link = document.createElement("link");
         link.rel = "manifest";
         link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
@@ -247,18 +245,26 @@
       } catch (e) {}
     })();
 
+    /* ---------- Conexión ---------- */
     async function api(action, datos) {
-      const resp = await fetch(API_URL, {
-        method: "POST",
-        redirect: "follow",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ clave: CLAVE, action: action, datos: datos || {} })
-      });
-      const data = await resp.json();
+      let resp, texto;
+      try {
+        resp = await fetch(API_URL, {
+          method: "POST", redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ clave: CLAVE, action: action, datos: datos || {} })
+        });
+        texto = await resp.text();
+      } catch (e) {
+        throw new Error("No hay conexión con el servidor. Revisa internet y que la dirección API_URL sea la de la implementación vigente.");
+      }
+      let data;
+      try { data = JSON.parse(texto); } catch (e) {
+        throw new Error("El servidor no respondió como se esperaba. Revisa que la implementación esté en 'Cualquier persona', que hayas autorizado el script y que publicaste la última versión.");
+      }
       if (data && data.noAutorizado) { cerrarSesion(true); throw new Error("CLAVE_INCORRECTA"); }
       return data;
     }
-
     function limpiarAlerta() { $("alertaGlobal").innerHTML = ""; }
     function mostrarAlerta(texto, tipo) {
       const cls = tipo === "ok" ? "ok" : (tipo === "duplicado" ? "dup" : "err");
@@ -269,17 +275,16 @@
       mostrarAlerta("No se pudo conectar: " + (err && err.message ? err.message : err), "err");
     }
 
+    /* ---------- Acceso y navegación ---------- */
     function mostrar(id) { PANTALLAS.forEach(p => $(p).classList.toggle("hidden", p !== id)); }
     function actualizarEtiquetaRol() {
       const el = $("rolUsuario");
       if (!el) return;
-      if (NIVEL === "admin") el.textContent = "Usuario: Administrador";
-      else if (NIVEL === "entrada") el.textContent = "Usuario: Entrada / Recepción";
-      else el.textContent = "Usuario: Sin sesión";
+      el.textContent = NIVEL === "admin" ? "Usuario: Administrador" : (NIVEL === "entrada" ? "Usuario: Entrada / Recepción" : "Usuario: Sin sesión");
     }
+    window.addEventListener("error", e => { try { mostrarAlerta("Error en la página: " + (e && e.message ? e.message : "desconocido"), "err"); } catch (x) {} });
     function cerrarSesion(conMensaje) {
-      CLAVE = ""; NIVEL = ""; LISTAS = null;
-      actualizarEtiquetaRol();
+      CLAVE = ""; NIVEL = ""; LISTAS = null; actualizarEtiquetaRol();
       try { localStorage.removeItem("cafe_clave"); } catch (e) {}
       detenerCamaraSilencioso();
       mostrar("pLogin");
@@ -325,6 +330,7 @@
         lista.map(x => `<option${x === actual ? " selected" : ""}>${esc(x)}</option>`).join("");
     }
 
+    /* ---------- Inicio ---------- */
     async function cargarP1() {
       const box = $("bloqueEventoP1");
       try {
@@ -341,8 +347,7 @@
           box.innerHTML = `<div class="evento-meta">SIN EVENTO ABIERTO · PRÓXIMO EVENTO</div><div class="evento-titulo">${esc(pr.titulo)}</div>
             <div class="evento-meta">${esc(pr.fecha)} ${pr.hora ? "· " + esc(pr.hora) : ""} ${pr.sede ? "· " + esc(pr.sede) : ""}</div>`;
         } else {
-          const msgSinEvento = NIVEL === "admin" ? "Crea uno en Nuevo evento" : "Pide al administrador abrir el evento";
-          box.innerHTML = `<div class="evento-meta">SIN EVENTO ACTIVO NI PRÓXIMO</div><div class="evento-titulo">${msgSinEvento}</div>`;
+          box.innerHTML = `<div class="evento-meta">SIN EVENTO ACTIVO NI PRÓXIMO</div><div class="evento-titulo">${NIVEL === "admin" ? "Crea uno en Nuevo evento" : "Pide al administrador abrir el evento"}</div>`;
         }
       } catch (err) {
         box.innerHTML = `<div class="evento-meta">No se pudo cargar el estado de eventos.</div>`;
@@ -350,6 +355,7 @@
       }
     }
 
+    /* ---------- Escáner ---------- */
     async function abrirEscaner() {
       $("detalleEscaneo").classList.add("hidden");
       $("reader").innerHTML = "";
@@ -413,6 +419,7 @@
       }
     }
 
+    /* ---------- Entrada por nombre ---------- */
     let tEntrada = null;
     function buscarEntrada() {
       clearTimeout(tEntrada);
@@ -443,6 +450,7 @@
       ejecutarBusquedaEntrada();
     });
 
+    /* ---------- Buscador ---------- */
     let tBuscar = null;
     function buscarCatalogo() {
       clearTimeout(tBuscar);
@@ -465,6 +473,7 @@
       }, 350);
     }
 
+    /* ---------- Registro ---------- */
     async function prepararRegistro() {
       $("registroFormulario").classList.remove("hidden");
       $("registroDuplicado").classList.add("hidden");
@@ -513,15 +522,16 @@
         res.innerHTML = `<div class="alerta ok" style="margin-top:12px;">${esc(r.mensaje)}</div>
           <p class="nota">${esc(estados[r.correo] || "")}</p>
           <div class="qr-area" style="border-top:none; margin-top:0;"><div><strong>${esc(r.persona.id)} · ${esc(r.persona.nombre)}</strong></div>
-          <img src="https://quickchart.io/qr?text=${encodeURIComponent(r.persona.id)}&size=300" alt="QR" /></div>
+            <img src="https://quickchart.io/qr?text=${encodeURIComponent(r.persona.id)}&size=300" alt="QR" /></div>
           <button class="btn btn-secondary" style="margin-top:12px;" onclick="abrirActualizarDe('${esc(r.persona.id)}')">Agregar otro negocio o producto</button>
           <div class="grid-2" style="margin-top:10px;">
-          <button class="btn btn-primary" onclick="prepararRegistro(); limpiarRegistro();">Nuevo registro</button>
-          <button class="btn btn-soft" onclick="irA('p1')">Inicio</button></div>`;
+            <button class="btn btn-primary" onclick="prepararRegistro(); limpiarRegistro();">Nuevo registro</button>
+            <button class="btn btn-soft" onclick="irA('p1')">Inicio</button></div>`;
         limpiarRegistro();
       } catch (err) { errorDeRed(err); }
     }
 
+    /* ---------- Actualizar datos ---------- */
     let tAct = null;
     function buscarParaActualizar() {
       clearTimeout(tAct);
@@ -533,7 +543,7 @@
           const r = await api("buscar_personas", { texto: q });
           caja.innerHTML = r.personas.length ? r.personas.map(p =>
             `<div class="fila"><div><div class="n">${esc(p.nombre)}</div><div class="t">${esc(p.id)}${p.negocios.length ? " · " + esc(p.negocios.join(", ")) : ""}</div></div>
-            <button class="btn btn-secondary btn-mini" data-abrir="${esc(p.id)}">Abrir</button></div>`).join("") : `<p class="nota">Sin resultados.</p>`;
+              <button class="btn btn-secondary btn-mini" data-abrir="${esc(p.id)}">Abrir</button></div>`).join("") : `<p class="nota">Sin resultados.</p>`;
         } catch (err) { errorDeRed(err); }
       }, 350);
     }
@@ -569,7 +579,7 @@
                 <input data-f="nombre" value="${esc(pr.nombre)}" />
                 <input data-f="descripcion" value="${esc(pr.descripcion)}" placeholder="Descripción" style="margin-top:6px;" />
                 <div class="manual-row"><select data-f="estatus">${opciones(["Activo", "Baja"], pr.estatus)}</select>
-                <button class="btn btn-soft btn-mini" data-accion="guardar_producto" data-id="${esc(pr.id)}">Guardar</button></div>
+                  <button class="btn btn-soft btn-mini" data-accion="guardar_producto" data-id="${esc(pr.id)}">Guardar</button></div>
               </div>`).join("")}
             <div class="caja" data-caja>
               <label style="margin-top:0;">Agregar producto o servicio</label>
@@ -645,6 +655,7 @@
       if (!$("pActualizar").classList.contains("hidden")) window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    /* ---------- Evento y resultados ---------- */
     async function guardarEvento() {
       limpiarAlerta();
       const datos = { titulo: $("e_titulo").value, tema: $("e_tema").value, fecha: $("e_fecha").value, hora: $("e_hora").value,
@@ -672,7 +683,7 @@
     (function iniciarApp() {
       if (API_URL.indexOf("PEGA_AQUI") >= 0) {
         mostrar("pLogin");
-        mostrarAlerta("Falta configurar la dirección del servidor (API_URL) en el archivo index.html.", "err");
+        mostrarAlerta("Falta configurar la dirección del servidor (API_URL) en el archivo.", "err");
         return;
       }
       if (CLAVE) irA("p1"); else mostrar("pLogin");
