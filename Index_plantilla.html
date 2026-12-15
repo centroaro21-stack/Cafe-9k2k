@@ -63,7 +63,10 @@
 <body>
  <div class="app">
  <div class="topbar">
+ <div>
  <h1>Cafecturando</h1>
+ <div id="rolUsuario" style="font-size:12px; opacity:0.9; margin-top:3px;">Modo: Sin sesión</div>
+ </div>
  <span class="pill" id="pillRegistros">0 personas</span>
  </div>
  <div id="alertaGlobal"></div>
@@ -96,7 +99,7 @@
  <button class="btn btn-outline" onclick="irA('pResultados')">📊 Resultados</button>
  </div>
  </div>
- <button class="btn btn-soft" style="margin-top:4px;" onclick="cerrarSesion(false)">Cambiar clave</button>
+ <button class="btn btn-soft" style="margin-top:4px;" onclick="cerrarSesion(false)">Cambiar usuario</button>
  </div>
 
  <!-- ===== ESCÁNER ===== -->
@@ -256,8 +259,16 @@
 
  /* ---------- Acceso y navegación ---------- */
  function mostrar(id) { PANTALLAS.forEach(p => $(p).classList.toggle("hidden", p !== id)); }
+ function actualizarEtiquetaRol() {
+ const el = $("rolUsuario");
+ if (!el) return;
+ if (NIVEL === "admin") el.textContent = "Usuario: Administrador";
+ else if (NIVEL === "entrada") el.textContent = "Usuario: Entrada / Recepción";
+ else el.textContent = "Usuario: Sin sesión";
+ }
  function cerrarSesion(conMensaje) {
  CLAVE = ""; NIVEL = ""; LISTAS = null;
+ actualizarEtiquetaRol();
  try { localStorage.removeItem("cafe_clave"); } catch (e) {}
  detenerCamaraSilencioso();
  mostrar("pLogin");
@@ -308,7 +319,7 @@
  const box = $("bloqueEventoP1");
  try {
  const d = await api("p1");
- NIVEL = d.nivel; aplicarNivel();
+ NIVEL = d.nivel; aplicarNivel(); actualizarEtiquetaRol();
  $("pillRegistros").textContent = `${d.totalPersonas || 0} personas`;
  if (d.eventoActivo) {
  const ev = d.eventoActivo;
@@ -320,7 +331,8 @@
  box.innerHTML = `<div class="evento-meta">SIN EVENTO ABIERTO · PRÓXIMO EVENTO</div><div class="evento-titulo">${esc(pr.titulo)}</div>
  <div class="evento-meta">${esc(pr.fecha)} ${pr.hora ? "· " + esc(pr.hora) : ""} ${pr.sede ? "· " + esc(pr.sede) : ""}</div>`;
  } else {
- box.innerHTML = `<div class="evento-meta">SIN EVENTO ACTIVO NI PRÓXIMO</div><div class="evento-titulo">Crea uno en Nuevo evento</div>`;
+ const msgSinEvento = NIVEL === "admin" ? "Crea uno en Nuevo evento" : "Pide al administrador abrir el evento";
+ box.innerHTML = `<div class="evento-meta">SIN EVENTO ACTIVO NI PRÓXIMO</div><div class="evento-titulo">${msgSinEvento}</div>`;
  }
  } catch (err) {
  box.innerHTML = `<div class="evento-meta">No se pudo cargar el estado de eventos.</div>`;
