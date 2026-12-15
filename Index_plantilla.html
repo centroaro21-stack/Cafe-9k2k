@@ -1,685 +1,682 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
- <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <meta name="theme-color" content="#1b4332" />
- <meta name="mobile-web-app-capable" content="yes" />
- <meta name="apple-mobile-web-app-capable" content="yes" />
- <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
- <link rel="apple-touch-icon" href="./Cafecturando.jpeg" />
- <title>Cafecturando</title>
- <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" type="text/javascript"></script>
- <style>
- * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
- body { margin: 0; background: #f2f6f4; color: #172a22; padding: 14px; }
- .app { max-width: 500px; margin: 0 auto; }
- .topbar { background: #1b4332; color: #fff; padding: 16px; border-radius: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
- .topbar-left { display: flex; align-items: center; gap: 10px; }
- .topbar-logo { width: 44px; height: 44px; border-radius: 50%; background: #fff; padding: 2px; object-fit: contain; flex-shrink: 0; }
- .topbar h1 { margin: 0; font-size: 19px; }
- .pill { background: rgba(255,255,255,0.18); padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
- .card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 12px; }
- .hidden { display: none !important; }
- .evento-box { border-left: 4px solid #2d6a4f; padding-left: 12px; }
- .evento-titulo { font-size: 16px; font-weight: 700; margin: 2px 0; }
- .evento-meta { font-size: 13px; color: #4a5d54; }
- .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
- .btn { border: none; border-radius: 14px; padding: 15px 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
- .btn-primary { background: #1b4332; color: #fff; }
- .btn-secondary { background: #2d6a4f; color: #fff; }
- .btn-outline { background: #fff; color: #1b4332; border: 2px solid #2d6a4f; }
- .btn-soft { background: #e7efe9; color: #1b4332; padding: 11px 12px; font-size: 14px; }
- .btn-mini { width: auto; padding: 8px 12px; font-size: 13px; border-radius: 10px; white-space: nowrap; }
- label { display: block; font-size: 13px; font-weight: 600; margin-top: 10px; margin-bottom: 4px; }
- label.check { display: flex; gap: 8px; align-items: flex-start; font-weight: 500; margin-top: 12px; }
- label.check input { width: auto; margin-top: 3px; }
- input, select, textarea { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #c6d4cd; font-size: 14px; background: #fff; }
- textarea { min-height: 68px; resize: vertical; }
- .alerta { padding: 12px 14px; border-radius: 12px; font-weight: 600; margin-bottom: 12px; font-size: 14px; }
- .ok { background: #d8f3dc; color: #1b4332; }
- .dup { background: #fff3cd; color: #664d03; }
- .err { background: #f8d7da; color: #842029; }
- .qr-area { text-align: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e6ece9; }
- .qr-area img { width: 210px; height: 210px; border-radius: 12px; border: 1px solid #dce5e0; }
- .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
- .kpi { background: #f4f8f6; border-radius: 12px; padding: 10px; text-align: center; }
- .kpi-num { font-size: 20px; font-weight: 800; color: #1b4332; }
- .kpi-lbl { font-size: 11px; color: #4a5d54; margin-top: 2px; }
- .item-fila { padding: 10px 0; border-bottom: 1px solid #eef2f0; font-size: 13px; }
- .item-fila:last-child { border-bottom: none; }
- .manual-row { display: flex; gap: 8px; margin-top: 8px; }
- .manual-row button { width: auto; padding: 0 16px; }
- .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
- .head h2 { margin: 0; font-size: 18px; }
- .fila { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid #e3ebe6; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
- .fila .n { font-weight: 700; font-size: 14px; }
- .fila .t { font-size: 12px; color: #4a5d54; margin-top: 2px; }
- .tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #e7efe9; color: #1b4332; margin-top: 6px; }
- .sub { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #e6ece9; font-size: 15px; font-weight: 700; }
- .caja { border: 1px solid #e3ebe6; border-radius: 12px; padding: 12px; margin-top: 10px; }
- .nota { font-size: 12px; color: #4a5d54; margin: 6px 0 0; }
- a { color: #1b4332; }
- </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b4332" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./Cafecturando.jpeg" />
+  <title>Cafecturando</title>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" type="text/javascript"></script>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f2f6f4; color: #172a22; padding: 14px; }
+    .app { max-width: 500px; margin: 0 auto; }
+    .topbar { background: #1b4332; color: #fff; padding: 16px; border-radius: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .topbar-logo { width: 44px; height: 44px; border-radius: 50%; background: #fff; padding: 2px; object-fit: contain; flex-shrink: 0; }
+    .topbar h1 { margin: 0; font-size: 19px; }
+    .pill { background: rgba(255,255,255,0.18); padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 12px; }
+    .hidden { display: none !important; }
+    .evento-box { border-left: 4px solid #2d6a4f; padding-left: 12px; }
+    .evento-titulo { font-size: 16px; font-weight: 700; margin: 2px 0; }
+    .evento-meta { font-size: 13px; color: #4a5d54; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn { border: none; border-radius: 14px; padding: 15px 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
+    .btn-primary { background: #1b4332; color: #fff; }
+    .btn-secondary { background: #2d6a4f; color: #fff; }
+    .btn-outline { background: #fff; color: #1b4332; border: 2px solid #2d6a4f; }
+    .btn-soft { background: #e7efe9; color: #1b4332; padding: 11px 12px; font-size: 14px; }
+    .btn-mini { width: auto; padding: 8px 12px; font-size: 13px; border-radius: 10px; white-space: nowrap; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-top: 10px; margin-bottom: 4px; }
+    label.check { display: flex; gap: 8px; align-items: flex-start; font-weight: 500; margin-top: 12px; }
+    label.check input { width: auto; margin-top: 3px; }
+    input, select, textarea { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #c6d4cd; font-size: 14px; background: #fff; }
+    textarea { min-height: 68px; resize: vertical; }
+    .alerta { padding: 12px 14px; border-radius: 12px; font-weight: 600; margin-bottom: 12px; font-size: 14px; }
+    .ok { background: #d8f3dc; color: #1b4332; }
+    .dup { background: #fff3cd; color: #664d03; }
+    .err { background: #f8d7da; color: #842029; }
+    .qr-area { text-align: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e6ece9; }
+    .qr-area img { width: 210px; height: 210px; border-radius: 12px; border: 1px solid #dce5e0; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi { background: #f4f8f6; border-radius: 12px; padding: 10px; text-align: center; }
+    .kpi-num { font-size: 20px; font-weight: 800; color: #1b4332; }
+    .kpi-lbl { font-size: 11px; color: #4a5d54; margin-top: 2px; }
+    .item-fila { padding: 10px 0; border-bottom: 1px solid #eef2f0; font-size: 13px; }
+    .item-fila:last-child { border-bottom: none; }
+    .manual-row { display: flex; gap: 8px; margin-top: 8px; }
+    .manual-row button { width: auto; padding: 0 16px; }
+    .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .head h2 { margin: 0; font-size: 18px; }
+    .fila { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid #e3ebe6; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+    .fila .n { font-weight: 700; font-size: 14px; }
+    .fila .t { font-size: 12px; color: #4a5d54; margin-top: 2px; }
+    .tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #e7efe9; color: #1b4332; margin-top: 6px; }
+    .sub { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #e6ece9; font-size: 15px; font-weight: 700; }
+    .caja { border: 1px solid #e3ebe6; border-radius: 12px; padding: 12px; margin-top: 10px; }
+    .nota { font-size: 12px; color: #4a5d54; margin: 6px 0 0; }
+    a { color: #1b4332; }
+  </style>
 </head>
 <body>
- <div class="app">
- <div class="topbar">
- <div class="topbar-left">
- <img src="./Cafecturando.jpeg" alt="Cafecturando" class="topbar-logo" onerror="this.style.display='none';" />
- <div>
- <h1>Cafecturando</h1>
- <div id="rolUsuario" style="font-size:12px; opacity:0.9; margin-top:3px;">Modo: Sin sesión</div>
- </div>
- </div>
- <span class="pill" id="pillRegistros">0 personas</span>
- </div>
- <div id="alertaGlobal"></div>
+  <div class="app">
+    <div class="topbar">
+      <div class="topbar-left">
+        <img src="./Cafecturando.jpeg" alt="Cafecturando" class="topbar-logo" onerror="this.style.display='none';" />
+        <div>
+          <h1>Cafecturando</h1>
+          <div id="rolUsuario" style="font-size:12px; opacity:0.9; margin-top:3px;">Modo: Sin sesión</div>
+        </div>
+      </div>
+      <span class="pill" id="pillRegistros">0 personas</span>
+    </div>
+    <div id="alertaGlobal"></div>
 
- <!-- ===== ACCESO ===== -->
- <div id="pLogin" class="card">
- <h2 style="margin:0 0 6px; font-size:18px;">Acceso</h2>
- <p class="nota" style="margin:0 0 8px;">Escribe la clave que te dio el equipo.</p>
- <input type="password" id="claveInput" placeholder="Clave de acceso" autocomplete="current-password" />
- <button class="btn btn-primary" style="margin-top:12px;" onclick="entrar()">Entrar</button>
- </div>
+    <!-- ===== ACCESO ===== -->
+    <div id="pLogin" class="card">
+      <h2 style="margin:0 0 6px; font-size:18px;">Acceso</h2>
+      <p class="nota" style="margin:0 0 8px;">Escribe la clave que te dio el equipo.</p>
+      <input type="password" id="claveInput" placeholder="Clave de acceso" autocomplete="current-password" />
+      <button class="btn btn-primary" style="margin-top:12px;" onclick="entrar()">Entrar</button>
+    </div>
 
- <!-- ===== INICIO ===== -->
- <div id="p1" class="hidden">
- <div class="card">
- <div class="evento-box" id="bloqueEventoP1"><div class="evento-meta">Cargando estado de eventos...</div></div>
- </div>
- <div class="grid-2" style="margin-bottom:10px;">
- <button class="btn btn-secondary" onclick="irA('pEscaner')">📷 Escanear QR</button>
- <button class="btn btn-primary" onclick="irA('pEntrada')">🧾 Entrada por nombre</button>
- </div>
- <button class="btn btn-outline" style="margin-bottom:10px;" onclick="irA('pBuscar')">🔎 Buscar productos y servicios</button>
- <div class="solo-admin hidden">
- <div class="grid-2" style="margin-bottom:10px;">
- <button class="btn btn-primary" onclick="irA('pRegistro')">➕ Registro</button>
- <button class="btn btn-secondary" onclick="irA('pActualizar')">✏️ Actualizar datos</button>
- </div>
- <div class="grid-2" style="margin-bottom:10px;">
- <button class="btn btn-outline" onclick="irA('pEvento')">📅 Nuevo evento</button>
- <button class="btn btn-outline" onclick="irA('pResultados')">📊 Resultados</button>
- </div>
- </div>
- <button class="btn btn-soft" style="margin-top:4px;" onclick="cerrarSesion(false)">Cambiar usuario</button>
- </div>
+    <!-- ===== INICIO ===== -->
+    <div id="p1" class="hidden">
+      <div class="card">
+        <div class="evento-box" id="bloqueEventoP1"><div class="evento-meta">Cargando estado de eventos...</div></div>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <button class="btn btn-secondary" onclick="irA('pEscaner')">📷 Escanear QR</button>
+        <button class="btn btn-primary" onclick="irA('pEntrada')">🧾 Entrada por nombre</button>
+      </div>
+      <button class="btn btn-outline" style="margin-bottom:10px;" onclick="irA('pBuscar')">🔎 Buscar productos y servicios</button>
+      <div class="solo-admin hidden">
+        <div class="grid-2" style="margin-bottom:10px;">
+          <button class="btn btn-primary" onclick="irA('pRegistro')">➕ Registro</button>
+          <button class="btn btn-secondary" onclick="irA('pActualizar')">✏️ Actualizar datos</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <button class="btn btn-outline" onclick="irA('pEvento')">📅 Nuevo evento</button>
+          <button class="btn btn-outline" onclick="irA('pResultados')">📊 Resultados</button>
+        </div>
+      </div>
+      <button class="btn btn-soft" style="margin-top:4px;" onclick="cerrarSesion(false)">Cambiar usuario</button>
+    </div>
 
- <!-- ===== ESCÁNER ===== -->
- <div id="pEscaner" class="card hidden">
- <div class="head"><h2>Escanear QR</h2><button class="btn btn-soft btn-mini" onclick="irA('p1')">← Inicio</button></div>
- <div id="reader"></div>
- <button class="btn btn-secondary" style="margin-top:10px;" onclick="reanudarEscaner()">Escanear siguiente</button>
- <div id="detalleEscaneo" class="hidden nota" style="font-size:13px; margin-top:10px;"></div>
- <label>Código manual (ej. CAF-001)</label>
- <div class="manual-row">
- <input type="text" id="idManual" placeholder="CAF-001" />
- <button class="btn btn-secondary" onclick="enviarCheckIn($('idManual').value, 'Manual')">Entrar</button>
- </div>
- <button class="btn btn-soft" style="margin-top:12px;" onclick="irA('pEntrada')">¿Olvidó su QR? Buscar por nombre</button>
- </div>
+    <!-- ===== ESCÁNER ===== -->
+    <div id="pEscaner" class="card hidden">
+      <div class="head"><h2>Escanear QR</h2><button class="btn btn-soft btn-mini" onclick="irA('p1')">← Inicio</button></div>
+      <div id="reader"></div>
+      <button class="btn btn-secondary" style="margin-top:10px;" onclick="reanudarEscaner()">Escanear siguiente</button>
+      <div id="detalleEscaneo" class="hidden nota" style="font-size:13px; margin-top:10px;"></div>
+      <label>Código manual (ej. CAF-001)</label>
+      <div class="manual-row">
+        <input type="text" id="idManual" placeholder="CAF-001" />
+        <button class="btn btn-secondary" onclick="enviarCheckIn($('idManual').value, 'Manual')">Entrar</button>
+      </div>
+      <button class="btn btn-soft" style="margin-top:12px;" onclick="irA('pEntrada')">¿Olvidó su QR? Buscar por nombre</button>
+    </div>
 
- <!-- ===== ENTRADA POR NOMBRE ===== -->
- <div id="pEntrada" class="card hidden">
- <div class="head"><h2>Entrada por nombre</h2><button class="btn btn-soft btn-mini" onclick="irA('p1')">← Inicio</button></div>
- <input type="text" id="entradaTexto" placeholder="Nombre, teléfono, código o negocio" oninput="buscarEntrada()" />
- <div id="entradaLista"></div>
- </div>
+    <!-- ===== ENTRADA POR NOMBRE ===== -->
+    <div id="pEntrada" class="card hidden">
+      <div class="head"><h2>Entrada por nombre</h2><button class="btn btn-soft btn-mini" onclick="irA('p1')">← Inicio</button></div>
+      <input type="text" id="entradaTexto" placeholder="Nombre, teléfono, código o negocio" oninput="buscarEntrada()" />
+      <div id="entradaLista"></div>
+    </div>
 
- <!-- ===== BUSCADOR ===== -->
- <div id="pBuscar" class="card hidden">
- <div class="head"><h2>Buscar</h2><button class="btn btn-soft btn-mini" onclick="irA('p1')">← Inicio</button></div>
- <input type="text" id="buscarTexto" placeholder="Ej. carnitas, diseño, plantas..." oninput="buscarCatalogo()" />
- <div id="buscarLista"></div>
- </div>
+    <!-- ===== BUSCADOR ===== -->
+    <div id="pBuscar" class="card hidden">
+      <div class="head"><h2>Buscar</h2><button class="btn btn-soft btn-mini" onclick="irA('p1')">← Inicio</button></div>
+      <input type="text" id="buscarTexto" placeholder="Ej. carnitas, diseño, plantas..." oninput="buscarCatalogo()" />
+      <div id="buscarLista"></div>
+    </div>
 
- <!-- ===== REGISTRO ===== -->
- <div id="pRegistro" class="card hidden">
- <div class="head"><h2>Registro</h2><button class="btn btn-soft btn-mini" onclick="irA('p1')">← Inicio</button></div>
- <div id="registroFormulario">
- <label style="margin-top:0;">Nombre completo *</label>
- <input type="text" id="r_nombre" placeholder="Ej. Ana Pérez" />
- <div class="grid-2">
- <div><label>Teléfono *</label><input type="tel" id="r_telefono" placeholder="5511223344" /></div>
- <div><label>Correo</label><input type="email" id="r_correo" placeholder="correo@ejemplo.com" /></div>
- </div>
- <label>Tipo de participación</label>
- <select id="r_tipo"></select>
- <div class="sub">Su negocio</div>
- <label>Nombre del negocio *</label>
- <input type="text" id="r_negocio" placeholder="Ej. Panadería La Espiga" />
- <div class="grid-2">
- <div><label>Giro *</label><select id="r_giro" onchange="alternarOtroGiro()"></select></div>
- <div><label>Personas en el negocio</label><select id="r_personas"></select></div>
- </div>
- <div id="r_giro_otro_caja" class="hidden"><label>¿Cuál giro?</label><input type="text" id="r_giro_otro" /></div>
- <label>Ubicación</label>
- <input type="text" id="r_ubicacion" placeholder="Municipio, colonia o dirección" />
- <label>Producto o servicio principal</label>
- <input type="text" id="r_producto" placeholder="Ej. Pan dulce y pasteles" />
- <label>Descripción</label>
- <textarea id="r_descripcion" placeholder="Opcional"></textarea>
- <label class="check"><input type="checkbox" id="r_aviso" /><span>La persona acepta el aviso de privacidad *<span id="r_aviso_link"></span></span></label>
- <label class="check"><input type="checkbox" id="r_publicar" /><span>Acepta que su negocio aparezca en la Video Red y recibir invitaciones de Cafecturando</span></label>
- <button class="btn btn-primary" style="margin-top:14px;" onclick="guardarRegistro(false)">Registrar y enviar QR</button>
- </div>
- <div id="registroDuplicado" class="hidden"></div>
- <div id="registroResultado" class="hidden"></div>
- </div>
+    <!-- ===== REGISTRO ===== -->
+    <div id="pRegistro" class="card hidden">
+      <div class="head"><h2>Registro</h2><button class="btn btn-soft btn-mini" onclick="irA('p1')">← Inicio</button></div>
+      <div id="registroFormulario">
+        <label style="margin-top:0;">Nombre completo *</label>
+        <input type="text" id="r_nombre" placeholder="Ej. Ana Pérez" />
+        <div class="grid-2">
+          <div><label>Teléfono *</label><input type="tel" id="r_telefono" placeholder="5511223344" /></div>
+          <div><label>Correo</label><input type="email" id="r_correo" placeholder="correo@ejemplo.com" /></div>
+        </div>
+        <label>Tipo de participación</label>
+        <select id="r_tipo"></select>
+        <div class="sub">Su negocio</div>
+        <label>Nombre del negocio *</label>
+        <input type="text" id="r_negocio" placeholder="Ej. Panadería La Espiga" />
+        <div class="grid-2">
+          <div><label>Giro *</label><select id="r_giro" onchange="alternarOtroGiro()"></select></div>
+          <div><label>Personas en el negocio</label><select id="r_personas"></select></div>
+        </div>
+        <div id="r_giro_otro_caja" class="hidden"><label>¿Cuál giro?</label><input type="text" id="r_giro_otro" /></div>
+        <label>Ubicación</label>
+        <input type="text" id="r_ubicacion" placeholder="Municipio, colonia o dirección" />
+        <label>Producto o servicio principal</label>
+        <input type="text" id="r_producto" placeholder="Ej. Pan dulce y pasteles" />
+        <label>Descripción</label>
+        <textarea id="r_descripcion" placeholder="Opcional"></textarea>
+        <label class="check"><input type="checkbox" id="r_aviso" /><span>La persona acepta el aviso de privacidad *<span id="r_aviso_link"></span></span></label>
+        <label class="check"><input type="checkbox" id="r_publicar" /><span>Acepta que su negocio aparezca en la Video Red y recibir invitaciones de Cafecturando</span></label>
+        <button class="btn btn-primary" style="margin-top:14px;" onclick="guardarRegistro(false)">Registrar y enviar QR</button>
+      </div>
+      <div id="registroDuplicado" class="hidden"></div>
+      <div id="registroResultado" class="hidden"></div>
+    </div>
 
- <!-- ===== ACTUALIZAR ===== -->
- <div id="pActualizar" class="card hidden">
- <div class="head"><h2>Actualizar datos</h2><button class="btn btn-soft btn-mini" onclick="irA('p1')">← Inicio</button></div>
- <input type="text" id="actTexto" placeholder="Buscar persona por nombre, teléfono o negocio" oninput="buscarParaActualizar()" />
- <div id="actLista"></div>
- <div id="actDetalle"></div>
- </div>
+    <!-- ===== ACTUALIZAR ===== -->
+    <div id="pActualizar" class="card hidden">
+      <div class="head"><h2>Actualizar datos</h2><button class="btn btn-soft btn-mini" onclick="irA('p1')">← Inicio</button></div>
+      <input type="text" id="actTexto" placeholder="Buscar persona por nombre, teléfono o negocio" oninput="buscarParaActualizar()" />
+      <div id="actLista"></div>
+      <div id="actDetalle"></div>
+    </div>
 
- <!-- ===== NUEVO EVENTO ===== -->
- <div id="pEvento" class="card hidden">
- <div class="head"><h2>Nuevo evento</h2><button class="btn btn-soft btn-mini" onclick="irA('p1')">← Inicio</button></div>
- <label style="margin-top:0;">Título *</label>
- <input type="text" id="e_titulo" placeholder="Ej. Encuentro Cafecturando #2" />
- <label>Tema</label>
- <input type="text" id="e_tema" placeholder="Ej. Alianzas entre negocios" />
- <div class="grid-2">
- <div><label>Fecha *</label><input type="date" id="e_fecha" /></div>
- <div><label>Hora</label><input type="time" id="e_hora" /></div>
- </div>
- <label>Sede</label>
- <input type="text" id="e_sede" placeholder="Ej. La Semilla de Luu" />
- <div class="grid-2">
- <div><label>Estatus</label>
- <select id="e_estatus"><option>Programado</option><option>Abierto</option><option>Cerrado</option></select></div>
- <div><label>Público esperado</label><input type="number" id="e_esperado" min="0" placeholder="25" /></div>
- </div>
- <p class="nota">Al marcar un evento como Abierto se cierra el que estuviera abierto.</p>
- <label>Notas</label>
- <textarea id="e_notas" placeholder="Observaciones, dinámica o logística..."></textarea>
- <button class="btn btn-primary" style="margin-top:14px;" onclick="guardarEvento()">Guardar evento</button>
- </div>
+    <!-- ===== NUEVO EVENTO ===== -->
+    <div id="pEvento" class="card hidden">
+      <div class="head"><h2>Nuevo evento</h2><button class="btn btn-soft btn-mini" onclick="irA('p1')">← Inicio</button></div>
+      <label style="margin-top:0;">Título *</label>
+      <input type="text" id="e_titulo" placeholder="Ej. Encuentro Cafecturando #2" />
+      <label>Tema</label>
+      <input type="text" id="e_tema" placeholder="Ej. Alianzas entre negocios" />
+      <div class="grid-2">
+        <div><label>Fecha *</label><input type="date" id="e_fecha" /></div>
+        <div><label>Hora</label><input type="time" id="e_hora" /></div>
+      </div>
+      <label>Sede</label>
+      <input type="text" id="e_sede" placeholder="Ej. La Semilla de Luu" />
+      <div class="grid-2">
+        <div><label>Estatus</label>
+          <select id="e_estatus"><option>Programado</option><option>Abierto</option><option>Cerrado</option></select></div>
+        <div><label>Público esperado</label><input type="number" id="e_esperado" min="0" placeholder="25" /></div>
+      </div>
+      <p class="nota">Al marcar un evento como Abierto se cierra el que estuviera abierto.</p>
+      <label>Notas</label>
+      <textarea id="e_notas" placeholder="Observaciones, dinámica o logística..."></textarea>
+      <button class="btn btn-primary" style="margin-top:14px;" onclick="guardarEvento()">Guardar evento</button>
+    </div>
 
- <!-- ===== RESULTADOS ===== -->
- <div id="pResultados" class="card hidden">
- <div class="head"><h2>Resultados</h2><button class="btn btn-soft btn-mini" onclick="irA('p1')">← Inicio</button></div>
- <div class="kpis">
- <div class="kpi"><div class="kpi-num" id="kpiPersonas">-</div><div class="kpi-lbl">Personas</div></div>
- <div class="kpi"><div class="kpi-num" id="kpiNegocios">-</div><div class="kpi-lbl">Negocios activos</div></div>
- <div class="kpi"><div class="kpi-num" id="kpiProductos">-</div><div class="kpi-lbl">Productos</div></div>
- </div>
- <h3 style="margin:12px 0 6px; font-size:15px;">Participación por evento</h3>
- <div id="listaEventos">Cargando...</div>
- <h3 style="margin:16px 0 6px; font-size:15px;">Negocios por giro</h3>
- <div id="listaGiros">Cargando...</div>
- </div>
- </div>
+    <!-- ===== RESULTADOS ===== -->
+    <div id="pResultados" class="card hidden">
+      <div class="head"><h2>Resultados</h2><button class="btn btn-soft btn-mini" onclick="irA('p1')">← Inicio</button></div>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-num" id="kpiPersonas">-</div><div class="kpi-lbl">Personas</div></div>
+        <div class="kpi"><div class="kpi-num" id="kpiNegocios">-</div><div class="kpi-lbl">Negocios activos</div></div>
+        <div class="kpi"><div class="kpi-num" id="kpiProductos">-</div><div class="kpi-lbl">Productos</div></div>
+      </div>
+      <h3 style="margin:12px 0 6px; font-size:15px;">Participación por evento</h3>
+      <div id="listaEventos">Cargando...</div>
+      <h3 style="margin:16px 0 6px; font-size:15px;">Negocios por giro</h3>
+      <div id="listaGiros">Cargando...</div>
+    </div>
+  </div>
 
- <script>
- // PEGA AQUÍ LA URL /exec DEL CLIENTE (cada cliente tiene la suya)
- const API_URL = "https://script.google.com/macros/s/AKfycbwvUReLQIRYhuFwVRdfq-cD3C56vltB_T49oizSh_yeLJGfRrk4c76kV7lnKTzbi9ap/exec";
- // Enlace al aviso de privacidad
- const AVISO_URL = "https://centroaro21-stack.github.io/Cafe-9k2k/aviso.html";
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwvUReLQIRYhuFwVRdfq-cD3C56vltB_T49oizSh_yeLJGfRrk4c76kV7lnKTzbi9ap/exec";
+    const AVISO_URL = "https://centroaro21-stack.github.io/Cafe-9k2k/aviso.html";
 
- const PANTALLAS = ["pLogin", "p1", "pEscaner", "pEntrada", "pBuscar", "pRegistro", "pActualizar", "pEvento", "pResultados"];
- let CLAVE = "";
- try { CLAVE = localStorage.getItem("cafe_clave") || ""; } catch (e) {}
- let NIVEL = "";
- let LISTAS = null;
- let html5QrCode = null, ultimoLeido = "", tiempoUltimo = 0, procesandoQR = false;
- const $ = id => document.getElementById(id);
- const esc = s => String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[c]));
+    const PANTALLAS = ["pLogin", "p1", "pEscaner", "pEntrada", "pBuscar", "pRegistro", "pActualizar", "pEvento", "pResultados"];
+    let CLAVE = "";
+    try { CLAVE = localStorage.getItem("cafe_clave") || ""; } catch (e) {}
+    let NIVEL = "";
+    let LISTAS = null;
+    let html5QrCode = null, ultimoLeido = "", tiempoUltimo = 0, procesandoQR = false;
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[c]));
 
- (function registrarManifestPWA() {
- try {
- const manifest = { name: "Cafecturando", short_name: "Cafecturando", start_url: "./Index_plantilla.html", display: "standalone",
- background_color: "#f2f6f4", theme_color: "#1b4332",
- icons: [{ src: "./Cafecturando.jpeg", sizes: "192x192", type: "image/jpeg" }] };
- const link = document.createElement("link");
- link.rel = "manifest";
- link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
- document.head.appendChild(link);
- } catch (e) {}
- })();
+    (function registrarManifestPWA() {
+      try {
+        const manifest = {
+          name: "Cafecturando",
+          short_name: "Cafecturando",
+          start_url: "./Index_plantilla.html",
+          display: "standalone",
+          background_color: "#f2f6f4",
+          theme_color: "#1b4332",
+          icons: [{ src: "./Cafecturando.jpeg", sizes: "192x192", type: "image/jpeg" }]
+        };
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
+        document.head.appendChild(link);
+      } catch (e) {}
+    })();
 
- /* ---------- Conexión ---------- */
- async function api(action, datos) {
- const resp = await fetch(API_URL, {
- method: "POST", redirect: "follow",
- headers: { "Content-Type": "text/plain;charset=utf-8" },
- body: JSON.stringify({ clave: CLAVE, action: action, datos: datos || {} })
- });
- const data = await resp.json();
- if (data && data.noAutorizado) { cerrarSesion(true); throw new Error("CLAVE_INCORRECTA"); }
- return data;
- }
- function limpiarAlerta() { $("alertaGlobal").innerHTML = ""; }
- function mostrarAlerta(texto, tipo) {
- const cls = tipo === "ok" ? "ok" : (tipo === "duplicado" ? "dup" : "err");
- $("alertaGlobal").innerHTML = `<div class="alerta ${cls}">${esc(texto)}</div>`;
- }
- function errorDeRed(err) {
- if (err && err.message === "CLAVE_INCORRECTA") return;
- mostrarAlerta("No se pudo conectar: " + (err && err.message ? err.message : err), "err");
- }
+    async function api(action, datos) {
+      const resp = await fetch(API_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ clave: CLAVE, action: action, datos: datos || {} })
+      });
+      const data = await resp.json();
+      if (data && data.noAutorizado) { cerrarSesion(true); throw new Error("CLAVE_INCORRECTA"); }
+      return data;
+    }
 
- /* ---------- Acceso y navegación ---------- */
- function mostrar(id) { PANTALLAS.forEach(p => $(p).classList.toggle("hidden", p !== id)); }
- function actualizarEtiquetaRol() {
- const el = $("rolUsuario");
- if (!el) return;
- if (NIVEL === "admin") el.textContent = "Usuario: Administrador";
- else if (NIVEL === "entrada") el.textContent = "Usuario: Entrada / Recepción";
- else el.textContent = "Usuario: Sin sesión";
- }
- function cerrarSesion(conMensaje) {
- CLAVE = ""; NIVEL = ""; LISTAS = null;
- actualizarEtiquetaRol();
- try { localStorage.removeItem("cafe_clave"); } catch (e) {}
- detenerCamaraSilencioso();
- mostrar("pLogin");
- limpiarAlerta();
- if (conMensaje) mostrarAlerta("Clave incorrecta. Inténtalo de nuevo.", "err");
- }
- function entrar() {
- const v = $("claveInput").value.trim();
- if (!v) return;
- CLAVE = v;
- try { localStorage.setItem("cafe_clave", v); } catch (e) {}
- $("claveInput").value = "";
- irA("p1");
- }
- $("claveInput").addEventListener("keydown", e => { if (e.key === "Enter") entrar(); });
- function aplicarNivel() {
- document.querySelectorAll(".solo-admin").forEach(el => el.classList.toggle("hidden", NIVEL !== "admin"));
- }
- function irA(p) {
- limpiarAlerta();
- if (p !== "pEscaner") detenerCamaraSilencioso();
- mostrar(p);
- if (p === "p1") cargarP1();
- if (p === "pEscaner") abrirEscaner();
- if (p === "pEntrada") { $("entradaTexto").value = ""; $("entradaLista").innerHTML = ""; }
- if (p === "pBuscar") { $("buscarTexto").value = ""; $("buscarLista").innerHTML = ""; }
- if (p === "pRegistro") prepararRegistro();
- if (p === "pActualizar") { $("actTexto").value = ""; $("actLista").innerHTML = ""; $("actDetalle").innerHTML = ""; }
- if (p === "pEvento") { const t = new Date(); $("e_fecha").value = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); }
- if (p === "pResultados") cargarResultados();
- }
- async function cargarListas() {
- if (LISTAS) return LISTAS;
- const r = await api("listas");
- if (!r.ok) throw new Error(r.mensaje || "No se pudieron cargar las listas");
- LISTAS = r;
- return r;
- }
- function opciones(arr, actual, vacio) {
- let lista = arr.slice();
- if (actual && lista.indexOf(actual) < 0) lista.unshift(actual);
- return (vacio ? `<option value="">${esc(vacio)}</option>` : "") +
- lista.map(x => `<option${x === actual ? " selected" : ""}>${esc(x)}</option>`).join("");
- }
+    function limpiarAlerta() { $("alertaGlobal").innerHTML = ""; }
+    function mostrarAlerta(texto, tipo) {
+      const cls = tipo === "ok" ? "ok" : (tipo === "duplicado" ? "dup" : "err");
+      $("alertaGlobal").innerHTML = `<div class="alerta ${cls}">${esc(texto)}</div>`;
+    }
+    function errorDeRed(err) {
+      if (err && err.message === "CLAVE_INCORRECTA") return;
+      mostrarAlerta("No se pudo conectar: " + (err && err.message ? err.message : err), "err");
+    }
 
- /* ---------- Inicio ---------- */
- async function cargarP1() {
- const box = $("bloqueEventoP1");
- try {
- const d = await api("p1");
- NIVEL = d.nivel; aplicarNivel(); actualizarEtiquetaRol();
- $("pillRegistros").textContent = `${d.totalPersonas || 0} personas`;
- if (d.eventoActivo) {
- const ev = d.eventoActivo;
- box.innerHTML = `<div class="evento-meta">EVENTO ACTIVO</div><div class="evento-titulo">${esc(ev.titulo)}</div>
- <div class="evento-meta">${esc(ev.fecha)} ${ev.hora ? "· " + esc(ev.hora) : ""} ${ev.sede ? "· " + esc(ev.sede) : ""}</div>
- <div class="evento-meta" style="margin-top:4px;"><strong>Asistentes registrados:</strong> ${d.asistentesEvento}</div>`;
- } else if (d.proximoEvento) {
- const pr = d.proximoEvento;
- box.innerHTML = `<div class="evento-meta">SIN EVENTO ABIERTO · PRÓXIMO EVENTO</div><div class="evento-titulo">${esc(pr.titulo)}</div>
- <div class="evento-meta">${esc(pr.fecha)} ${pr.hora ? "· " + esc(pr.hora) : ""} ${pr.sede ? "· " + esc(pr.sede) : ""}</div>`;
- } else {
- const msgSinEvento = NIVEL === "admin" ? "Crea uno en Nuevo evento" : "Pide al administrador abrir el evento";
- box.innerHTML = `<div class="evento-meta">SIN EVENTO ACTIVO NI PRÓXIMO</div><div class="evento-titulo">${msgSinEvento}</div>`;
- }
- } catch (err) {
- box.innerHTML = `<div class="evento-meta">No se pudo cargar el estado de eventos.</div>`;
- errorDeRed(err);
- }
- }
+    function mostrar(id) { PANTALLAS.forEach(p => $(p).classList.toggle("hidden", p !== id)); }
+    function actualizarEtiquetaRol() {
+      const el = $("rolUsuario");
+      if (!el) return;
+      if (NIVEL === "admin") el.textContent = "Usuario: Administrador";
+      else if (NIVEL === "entrada") el.textContent = "Usuario: Entrada / Recepción";
+      else el.textContent = "Usuario: Sin sesión";
+    }
+    function cerrarSesion(conMensaje) {
+      CLAVE = ""; NIVEL = ""; LISTAS = null;
+      actualizarEtiquetaRol();
+      try { localStorage.removeItem("cafe_clave"); } catch (e) {}
+      detenerCamaraSilencioso();
+      mostrar("pLogin");
+      limpiarAlerta();
+      if (conMensaje) mostrarAlerta("Clave incorrecta. Inténtalo de nuevo.", "err");
+    }
+    function entrar() {
+      const v = $("claveInput").value.trim();
+      if (!v) return;
+      CLAVE = v;
+      try { localStorage.setItem("cafe_clave", v); } catch (e) {}
+      $("claveInput").value = "";
+      irA("p1");
+    }
+    $("claveInput").addEventListener("keydown", e => { if (e.key === "Enter") entrar(); });
+    function aplicarNivel() {
+      document.querySelectorAll(".solo-admin").forEach(el => el.classList.toggle("hidden", NIVEL !== "admin"));
+    }
+    function irA(p) {
+      limpiarAlerta();
+      if (p !== "pEscaner") detenerCamaraSilencioso();
+      mostrar(p);
+      if (p === "p1") cargarP1();
+      if (p === "pEscaner") abrirEscaner();
+      if (p === "pEntrada") { $("entradaTexto").value = ""; $("entradaLista").innerHTML = ""; }
+      if (p === "pBuscar") { $("buscarTexto").value = ""; $("buscarLista").innerHTML = ""; }
+      if (p === "pRegistro") prepararRegistro();
+      if (p === "pActualizar") { $("actTexto").value = ""; $("actLista").innerHTML = ""; $("actDetalle").innerHTML = ""; }
+      if (p === "pEvento") { const t = new Date(); $("e_fecha").value = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); }
+      if (p === "pResultados") cargarResultados();
+    }
+    async function cargarListas() {
+      if (LISTAS) return LISTAS;
+      const r = await api("listas");
+      if (!r.ok) throw new Error(r.mensaje || "No se pudieron cargar las listas");
+      LISTAS = r;
+      return r;
+    }
+    function opciones(arr, actual, vacio) {
+      let lista = arr.slice();
+      if (actual && lista.indexOf(actual) < 0) lista.unshift(actual);
+      return (vacio ? `<option value="">${esc(vacio)}</option>` : "") +
+        lista.map(x => `<option${x === actual ? " selected" : ""}>${esc(x)}</option>`).join("");
+    }
 
- /* ---------- Escáner ---------- */
- async function abrirEscaner() {
- $("detalleEscaneo").classList.add("hidden");
- $("reader").innerHTML = "";
- detenerCamaraSilencioso();
- if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
- mostrarAlerta("La cámara no está disponible en este navegador. Usa el código manual.", "err");
- return;
- }
- html5QrCode = new Html5Qrcode("reader");
- procesandoQR = false;
- const onScanSuccess = (texto) => {
- if (procesandoQR) return;
- const ahora = Date.now();
- if (texto === ultimoLeido && (ahora - tiempoUltimo) < 8000) return;
- ultimoLeido = texto; tiempoUltimo = ahora; procesandoQR = true;
- try { if (html5QrCode) html5QrCode.pause(true); } catch (e) {}
- enviarCheckIn(texto, "Camara_QR").finally(() => setTimeout(reanudarEscaner, 3500));
- };
- const config = { fps: 10, qrbox: { width: 220, height: 220 } };
- try {
- await html5QrCode.start({ facingMode: "environment" }, config, onScanSuccess, () => {});
- } catch (err1) {
- try {
- const cams = await Html5Qrcode.getCameras();
- if (cams && cams.length > 0) { await html5QrCode.start(cams[cams.length - 1].id, config, onScanSuccess, () => {}); return; }
- throw err1;
- } catch (err2) {
- detenerCamaraSilencioso();
- mostrarAlerta(`No se pudo abrir la cámara: ${err2.name || "Error"} ${err2.message || err2}`, "err");
- }
- }
- }
- function reanudarEscaner() {
- procesandoQR = false;
- try { if (html5QrCode) html5QrCode.resume(); } catch (e) {}
- }
- function detenerCamaraSilencioso() {
- if (html5QrCode) {
- const inst = html5QrCode;
- html5QrCode = null;
- try { inst.stop().then(() => { try { inst.clear(); } catch (e) {} }).catch(() => { try { inst.clear(); } catch (e) {} }); } catch (e) {}
- }
- const r = $("reader");
- if (r) r.innerHTML = "";
- }
- async function enviarCheckIn(codigo, metodo) {
- if (!codigo || !codigo.trim()) return;
- mostrarAlerta("Validando asistencia...", "duplicado");
- try {
- const r = await api("checkin", { id: codigo.trim(), metodo: metodo });
- mostrarAlerta(r.mensaje, r.tipo);
- const det = $("detalleEscaneo");
- if (det && r.persona && !$("pEscaner").classList.contains("hidden")) {
- det.classList.remove("hidden");
- det.innerHTML = `<strong>${esc(r.persona.nombre)}</strong> · ${esc(r.persona.id)}<br>` +
- r.persona.negocios.map(n => `${esc(n.nombre)} (${esc(n.giro)})`).join("<br>");
- }
- return r;
- } catch (err) {
- errorDeRed(err);
- }
- }
+    async function cargarP1() {
+      const box = $("bloqueEventoP1");
+      try {
+        const d = await api("p1");
+        NIVEL = d.nivel; aplicarNivel(); actualizarEtiquetaRol();
+        $("pillRegistros").textContent = `${d.totalPersonas || 0} personas`;
+        if (d.eventoActivo) {
+          const ev = d.eventoActivo;
+          box.innerHTML = `<div class="evento-meta">EVENTO ACTIVO</div><div class="evento-titulo">${esc(ev.titulo)}</div>
+            <div class="evento-meta">${esc(ev.fecha)} ${ev.hora ? "· " + esc(ev.hora) : ""} ${ev.sede ? "· " + esc(ev.sede) : ""}</div>
+            <div class="evento-meta" style="margin-top:4px;"><strong>Asistentes registrados:</strong> ${d.asistentesEvento}</div>`;
+        } else if (d.proximoEvento) {
+          const pr = d.proximoEvento;
+          box.innerHTML = `<div class="evento-meta">SIN EVENTO ABIERTO · PRÓXIMO EVENTO</div><div class="evento-titulo">${esc(pr.titulo)}</div>
+            <div class="evento-meta">${esc(pr.fecha)} ${pr.hora ? "· " + esc(pr.hora) : ""} ${pr.sede ? "· " + esc(pr.sede) : ""}</div>`;
+        } else {
+          const msgSinEvento = NIVEL === "admin" ? "Crea uno en Nuevo evento" : "Pide al administrador abrir el evento";
+          box.innerHTML = `<div class="evento-meta">SIN EVENTO ACTIVO NI PRÓXIMO</div><div class="evento-titulo">${msgSinEvento}</div>`;
+        }
+      } catch (err) {
+        box.innerHTML = `<div class="evento-meta">No se pudo cargar el estado de eventos.</div>`;
+        errorDeRed(err);
+      }
+    }
 
- /* ---------- Entrada por nombre ---------- */
- let tEntrada = null;
- function buscarEntrada() {
- clearTimeout(tEntrada);
- tEntrada = setTimeout(ejecutarBusquedaEntrada, 350);
- }
- async function ejecutarBusquedaEntrada() {
- const q = $("entradaTexto").value.trim();
- const caja = $("entradaLista");
- if (q.length < 2) { caja.innerHTML = ""; return; }
- try {
- const r = await api("buscar_personas", { texto: q });
- if (!r.personas.length) { caja.innerHTML = `<p class="nota">Sin resultados.</p>`; return; }
- caja.innerHTML = r.personas.map(p => {
- let accion;
- if (!r.hayEvento) accion = `<span class="tag">Sin evento abierto</span>`;
- else if (String(p.estatus).toLowerCase() !== "activa") accion = `<span class="tag">Baja</span>`;
- else if (p.yaEntro) accion = `<span class="tag">✓ Ya entró</span>`;
- else accion = `<button class="btn btn-secondary btn-mini" data-id="${esc(p.id)}">Registrar entrada</button>`;
- return `<div class="fila"><div><div class="n">${esc(p.nombre)}</div><div class="t">${esc(p.id)}${p.negocios.length ? " · " + esc(p.negocios.join(", ")) : ""}</div></div>${accion}</div>`;
- }).join("");
- } catch (err) { errorDeRed(err); }
- }
- $("entradaLista").addEventListener("click", async ev => {
- const b = ev.target.closest("button[data-id]");
- if (!b) return;
- b.disabled = true;
- await enviarCheckIn(b.dataset.id, "Manual");
- ejecutarBusquedaEntrada();
- });
+    async function abrirEscaner() {
+      $("detalleEscaneo").classList.add("hidden");
+      $("reader").innerHTML = "";
+      detenerCamaraSilencioso();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        mostrarAlerta("La cámara no está disponible en este navegador. Usa el código manual.", "err");
+        return;
+      }
+      html5QrCode = new Html5Qrcode("reader");
+      procesandoQR = false;
+      const onScanSuccess = (texto) => {
+        if (procesandoQR) return;
+        const ahora = Date.now();
+        if (texto === ultimoLeido && (ahora - tiempoUltimo) < 8000) return;
+        ultimoLeido = texto; tiempoUltimo = ahora; procesandoQR = true;
+        try { if (html5QrCode) html5QrCode.pause(true); } catch (e) {}
+        enviarCheckIn(texto, "Camara_QR").finally(() => setTimeout(reanudarEscaner, 3500));
+      };
+      const config = { fps: 10, qrbox: { width: 220, height: 220 } };
+      try {
+        await html5QrCode.start({ facingMode: "environment" }, config, onScanSuccess, () => {});
+      } catch (err1) {
+        try {
+          const cams = await Html5Qrcode.getCameras();
+          if (cams && cams.length > 0) { await html5QrCode.start(cams[cams.length - 1].id, config, onScanSuccess, () => {}); return; }
+          throw err1;
+        } catch (err2) {
+          detenerCamaraSilencioso();
+          mostrarAlerta(`No se pudo abrir la cámara: ${err2.name || "Error"} ${err2.message || err2}`, "err");
+        }
+      }
+    }
+    function reanudarEscaner() {
+      procesandoQR = false;
+      try { if (html5QrCode) html5QrCode.resume(); } catch (e) {}
+    }
+    function detenerCamaraSilencioso() {
+      if (html5QrCode) {
+        const inst = html5QrCode;
+        html5QrCode = null;
+        try { inst.stop().then(() => { try { inst.clear(); } catch (e) {} }).catch(() => { try { inst.clear(); } catch (e) {} }); } catch (e) {}
+      }
+      const r = $("reader");
+      if (r) r.innerHTML = "";
+    }
+    async function enviarCheckIn(codigo, metodo) {
+      if (!codigo || !codigo.trim()) return;
+      mostrarAlerta("Validando asistencia...", "duplicado");
+      try {
+        const r = await api("checkin", { id: codigo.trim(), metodo: metodo });
+        mostrarAlerta(r.mensaje, r.tipo);
+        const det = $("detalleEscaneo");
+        if (det && r.persona && !$("pEscaner").classList.contains("hidden")) {
+          det.classList.remove("hidden");
+          det.innerHTML = `<strong>${esc(r.persona.nombre)}</strong> · ${esc(r.persona.id)}<br>` +
+            r.persona.negocios.map(n => `${esc(n.nombre)} (${esc(n.giro)})`).join("<br>");
+        }
+        return r;
+      } catch (err) {
+        errorDeRed(err);
+      }
+    }
 
- /* ---------- Buscador ---------- */
- let tBuscar = null;
- function buscarCatalogo() {
- clearTimeout(tBuscar);
- tBuscar = setTimeout(async () => {
- const q = $("buscarTexto").value.trim();
- const caja = $("buscarLista");
- if (q.length < 2) { caja.innerHTML = ""; return; }
- try {
- const r = await api("buscar", { texto: q });
- if (!r.resultados.length) { caja.innerHTML = `<p class="nota">No encontramos negocios con "${esc(q)}".</p>`; return; }
- caja.innerHTML = r.resultados.map(x => {
- const tel = x.persona.telefono ? ` · <a href="tel:${esc(x.persona.telefono.replace(/[^0-9+]/g, ""))}">${esc(x.persona.telefono)}</a>` : "";
- const prods = x.productos.map(p => `<div class="t">• ${esc(p.nombre)}${p.descripcion ? " — " + esc(p.descripcion) : ""}</div>`).join("");
- return `<div class="caja"><div class="n" style="font-weight:700;">${esc(x.negocio.nombre)}</div>
- <span class="tag">${esc(x.negocio.giro)}</span>
- <div class="t" style="margin-top:6px;">${esc(x.persona.nombre)} (${esc(x.persona.id)})${tel}</div>
- ${x.negocio.ubicacion ? `<div class="t">📍 ${esc(x.negocio.ubicacion)}</div>` : ""}${prods}</div>`;
- }).join("");
- } catch (err) { errorDeRed(err); }
- }, 350);
- }
+    let tEntrada = null;
+    function buscarEntrada() {
+      clearTimeout(tEntrada);
+      tEntrada = setTimeout(ejecutarBusquedaEntrada, 350);
+    }
+    async function ejecutarBusquedaEntrada() {
+      const q = $("entradaTexto").value.trim();
+      const caja = $("entradaLista");
+      if (q.length < 2) { caja.innerHTML = ""; return; }
+      try {
+        const r = await api("buscar_personas", { texto: q });
+        if (!r.personas.length) { caja.innerHTML = `<p class="nota">Sin resultados.</p>`; return; }
+        caja.innerHTML = r.personas.map(p => {
+          let accion;
+          if (!r.hayEvento) accion = `<span class="tag">Sin evento abierto</span>`;
+          else if (String(p.estatus).toLowerCase() !== "activa") accion = `<span class="tag">Baja</span>`;
+          else if (p.yaEntro) accion = `<span class="tag">✓ Ya entró</span>`;
+          else accion = `<button class="btn btn-secondary btn-mini" data-id="${esc(p.id)}">Registrar entrada</button>`;
+          return `<div class="fila"><div><div class="n">${esc(p.nombre)}</div><div class="t">${esc(p.id)}${p.negocios.length ? " · " + esc(p.negocios.join(", ")) : ""}</div></div>${accion}</div>`;
+        }).join("");
+      } catch (err) { errorDeRed(err); }
+    }
+    $("entradaLista").addEventListener("click", async ev => {
+      const b = ev.target.closest("button[data-id]");
+      if (!b) return;
+      b.disabled = true;
+      await enviarCheckIn(b.dataset.id, "Manual");
+      ejecutarBusquedaEntrada();
+    });
 
- /* ---------- Registro ---------- */
- async function prepararRegistro() {
- $("registroFormulario").classList.remove("hidden");
- $("registroDuplicado").classList.add("hidden");
- $("registroResultado").classList.add("hidden");
- $("r_aviso_link").innerHTML = AVISO_URL ? ` (<a href="${esc(AVISO_URL)}" target="_blank" rel="noopener">ver aviso</a>)` : "";
- try {
- const L = await cargarListas();
- $("r_tipo").innerHTML = opciones(L.tipos, "Invitado");
- $("r_giro").innerHTML = opciones(L.giros, "", "Selecciona...");
- $("r_personas").innerHTML = opciones(L.rangos, "", "Selecciona...");
- } catch (err) { errorDeRed(err); }
- }
- function alternarOtroGiro() { $("r_giro_otro_caja").classList.toggle("hidden", $("r_giro").value !== "Otro"); }
- function limpiarRegistro() {
- ["r_nombre", "r_telefono", "r_correo", "r_negocio", "r_ubicacion", "r_producto", "r_descripcion", "r_giro_otro"].forEach(id => $(id).value = "");
- $("r_aviso").checked = false; $("r_publicar").checked = false;
- $("r_giro").value = ""; $("r_personas").value = ""; $("r_giro_otro_caja").classList.add("hidden");
- }
- async function guardarRegistro(forzar) {
- limpiarAlerta();
- let giro = $("r_giro").value;
- if (giro === "Otro" && $("r_giro_otro").value.trim()) giro = "Otro: " + $("r_giro_otro").value.trim();
- const datos = {
- forzar: !!forzar,
- persona: { nombre: $("r_nombre").value, telefono: $("r_telefono").value, correo: $("r_correo").value, tipo: $("r_tipo").value,
- aceptaAviso: $("r_aviso").checked, aceptaPublicar: $("r_publicar").checked },
- negocio: { nombre: $("r_negocio").value, giro: giro, personas: $("r_personas").value, ubicacion: $("r_ubicacion").value },
- producto: { nombre: $("r_producto").value, descripcion: $("r_descripcion").value }
- };
- try {
- const r = await api("alta_persona", datos);
- $("registroDuplicado").classList.add("hidden");
- if (r.tipo === "duplicado") {
- $("registroDuplicado").classList.remove("hidden");
- $("registroDuplicado").innerHTML = `<div class="alerta dup" style="margin-top:12px;">${esc(r.mensaje)}</div>
- <button class="btn btn-secondary" style="margin-bottom:8px;" onclick="abrirActualizarDe('${esc(r.existente.id)}')">Abrir su registro para editarlo</button>
- <button class="btn btn-soft" onclick="guardarRegistro(true)">Es otra persona: registrar de todos modos</button>`;
- return;
- }
- if (!r.ok) { mostrarAlerta(r.mensaje, "err"); return; }
- const estados = { enviado: "Se envió su QR por correo.", sin_correo: "No dejó correo: muéstrale o envíale este QR.",
- sin_cuota: "No se pudo enviar el correo (límite diario). Muéstrale este QR.", error: "No se pudo enviar el correo. Muéstrale este QR." };
- $("registroFormulario").classList.add("hidden");
- const res = $("registroResultado");
- res.classList.remove("hidden");
- res.innerHTML = `<div class="alerta ok" style="margin-top:12px;">${esc(r.mensaje)}</div>
- <p class="nota">${esc(estados[r.correo] || "")}</p>
- <div class="qr-area" style="border-top:none; margin-top:0;"><div><strong>${esc(r.persona.id)} · ${esc(r.persona.nombre)}</strong></div>
- <img src="https://quickchart.io/qr?text=${encodeURIComponent(r.persona.id)}&size=300" alt="QR" /></div>
- <button class="btn btn-secondary" style="margin-top:12px;" onclick="abrirActualizarDe('${esc(r.persona.id)}')">Agregar otro negocio o producto</button>
- <div class="grid-2" style="margin-top:10px;">
- <button class="btn btn-primary" onclick="prepararRegistro(); limpiarRegistro();">Nuevo registro</button>
- <button class="btn btn-soft" onclick="irA('p1')">Inicio</button></div>`;
- limpiarRegistro();
- } catch (err) { errorDeRed(err); }
- }
+    let tBuscar = null;
+    function buscarCatalogo() {
+      clearTimeout(tBuscar);
+      tBuscar = setTimeout(async () => {
+        const q = $("buscarTexto").value.trim();
+        const caja = $("buscarLista");
+        if (q.length < 2) { caja.innerHTML = ""; return; }
+        try {
+          const r = await api("buscar", { texto: q });
+          if (!r.resultados.length) { caja.innerHTML = `<p class="nota">No encontramos negocios con "${esc(q)}".</p>`; return; }
+          caja.innerHTML = r.resultados.map(x => {
+            const tel = x.persona.telefono ? ` · <a href="tel:${esc(x.persona.telefono.replace(/[^0-9+]/g, ""))}">${esc(x.persona.telefono)}</a>` : "";
+            const prods = x.productos.map(p => `<div class="t">• ${esc(p.nombre)}${p.descripcion ? " — " + esc(p.descripcion) : ""}</div>`).join("");
+            return `<div class="caja"><div class="n" style="font-weight:700;">${esc(x.negocio.nombre)}</div>
+              <span class="tag">${esc(x.negocio.giro)}</span>
+              <div class="t" style="margin-top:6px;">${esc(x.persona.nombre)} (${esc(x.persona.id)})${tel}</div>
+              ${x.negocio.ubicacion ? `<div class="t">📍 ${esc(x.negocio.ubicacion)}</div>` : ""}${prods}</div>`;
+          }).join("");
+        } catch (err) { errorDeRed(err); }
+      }, 350);
+    }
 
- /* ---------- Actualizar datos ---------- */
- let tAct = null;
- function buscarParaActualizar() {
- clearTimeout(tAct);
- tAct = setTimeout(async () => {
- const q = $("actTexto").value.trim();
- const caja = $("actLista");
- if (q.length < 2) { caja.innerHTML = ""; return; }
- try {
- const r = await api("buscar_personas", { texto: q });
- caja.innerHTML = r.personas.length ? r.personas.map(p =>
- `<div class="fila"><div><div class="n">${esc(p.nombre)}</div><div class="t">${esc(p.id)}${p.negocios.length ? " · " + esc(p.negocios.join(", ")) : ""}</div></div>
- <button class="btn btn-secondary btn-mini" data-abrir="${esc(p.id)}">Abrir</button></div>`).join("") : `<p class="nota">Sin resultados.</p>`;
- } catch (err) { errorDeRed(err); }
- }, 350);
- }
- $("actLista").addEventListener("click", ev => {
- const b = ev.target.closest("button[data-abrir]");
- if (b) { $("actLista").innerHTML = ""; cargarPersona(b.dataset.abrir); }
- });
- async function abrirActualizarDe(id) {
- irA("pActualizar");
- await cargarPersona(id);
- }
- async function cargarPersona(id) {
- try {
- const L = await cargarListas();
- const r = await api("obtener_persona", { id: id });
- if (!r.ok) { mostrarAlerta(r.mensaje, "err"); return; }
- const p = r.persona;
- const si = v => String(v) === "Sí";
- const negociosHtml = r.negocios.map(n => `
- <div class="caja" data-caja>
- <div class="n" style="font-weight:700;">Negocio ${esc(n.id)}</div>
- <label>Nombre</label><input data-f="nombre" value="${esc(n.nombre)}" />
- <div class="grid-2">
- <div><label>Giro</label><select data-f="giro">${opciones(L.giros, n.giro)}</select></div>
- <div><label>Personas</label><select data-f="personas">${opciones(L.rangos, n.personas, "—")}</select></div>
- </div>
- <label>Ubicación</label><input data-f="ubicacion" value="${esc(n.ubicacion)}" />
- <label>Estatus</label><select data-f="estatus">${opciones(["Activo", "Baja"], n.estatus)}</select>
- <button class="btn btn-secondary" style="margin-top:10px;" data-accion="guardar_negocio" data-id="${esc(n.id)}">Guardar negocio</button>
- <div class="sub" style="font-size:14px;">Catálogo</div>
- ${n.productos.map(pr => `
- <div class="caja" data-caja>
- <input data-f="nombre" value="${esc(pr.nombre)}" />
- <input data-f="descripcion" value="${esc(pr.descripcion)}" placeholder="Descripción" style="margin-top:6px;" />
- <div class="manual-row"><select data-f="estatus">${opciones(["Activo", "Baja"], pr.estatus)}</select>
- <button class="btn btn-soft btn-mini" data-accion="guardar_producto" data-id="${esc(pr.id)}">Guardar</button></div>
- </div>`).join("")}
- <div class="caja" data-caja>
- <label style="margin-top:0;">Agregar producto o servicio</label>
- <input data-f="nombre" placeholder="Producto o servicio" />
- <input data-f="descripcion" placeholder="Descripción" style="margin-top:6px;" />
- <button class="btn btn-soft" style="margin-top:8px;" data-accion="alta_producto" data-id="${esc(n.id)}">Agregar al catálogo</button>
- </div>
- </div>`).join("");
- $("actDetalle").innerHTML = `
- <div class="caja" data-caja>
- <div class="n" style="font-weight:700;">${esc(p.nombre)} · ${esc(p.id)}</div>
- <label>Nombre</label><input data-f="nombre" value="${esc(p.nombre)}" />
- <div class="grid-2">
- <div><label>Teléfono</label><input data-f="telefono" type="tel" value="${esc(p.telefono)}" /></div>
- <div><label>Correo</label><input data-f="correo" type="email" value="${esc(p.correo)}" /></div>
- </div>
- <div class="grid-2">
- <div><label>Participación</label><select data-f="tipo">${opciones(L.tipos, p.tipo)}</select></div>
- <div><label>Estatus</label><select data-f="estatus">${opciones(["Activa", "Baja"], p.estatus)}</select></div>
- </div>
- <label>Acepta aparecer en la Video Red</label>
- <select data-f="aceptaPublicar">${opciones(["Sí", "No"], si(p.aceptaPublicar) ? "Sí" : "No")}</select>
- <p class="nota">Aviso de privacidad aceptado: ${esc(p.aceptaAviso || "No")}</p>
- <div class="grid-2" style="margin-top:10px;">
- <button class="btn btn-secondary" data-accion="guardar_persona" data-id="${esc(p.id)}">Guardar persona</button>
- <button class="btn btn-soft" data-accion="enviar_correo" data-id="${esc(p.id)}">Reenviar QR por correo</button>
- </div>
- </div>
- <div class="sub">Negocios</div>
- ${negociosHtml}
- <div class="caja" data-caja>
- <div class="n" style="font-weight:700;">Agregar otro negocio</div>
- <label>Nombre del negocio</label><input data-f="nombre" />
- <div class="grid-2">
- <div><label>Giro</label><select data-f="giro">${opciones(L.giros, "", "Selecciona...")}</select></div>
- <div><label>Personas</label><select data-f="personas">${opciones(L.rangos, "", "Selecciona...")}</select></div>
- </div>
- <label>Ubicación</label><input data-f="ubicacion" />
- <label>Primer producto o servicio</label><input data-f="producto" />
- <button class="btn btn-primary" style="margin-top:10px;" data-accion="alta_negocio" data-id="${esc(p.id)}">Agregar negocio</button>
- </div>`;
- $("actDetalle").dataset.persona = p.id;
- } catch (err) { errorDeRed(err); }
- }
- function leerCampos(caja) {
- const o = {};
- caja.querySelectorAll(":scope > [data-f], :scope > .grid-2 [data-f], :scope > .manual-row [data-f]").forEach(el => { o[el.dataset.f] = el.value; });
- return o;
- }
- $("actDetalle").addEventListener("click", async ev => {
- const b = ev.target.closest("button[data-accion]");
- if (!b) return;
- const caja = b.closest("[data-caja]");
- const c = leerCampos(caja), accion = b.dataset.accion, id = b.dataset.id;
- let datos;
- if (accion === "guardar_persona") datos = { id: id, nombre: c.nombre, telefono: c.telefono, correo: c.correo, tipo: c.tipo, estatus: c.estatus, aceptaPublicar: c.aceptaPublicar === "Sí" };
- else if (accion === "guardar_negocio") datos = { id: id, nombre: c.nombre, giro: c.giro, personas: c.personas === "—" ? "" : c.personas, ubicacion: c.ubicacion, estatus: c.estatus };
- else if (accion === "guardar_producto") datos = { id: id, nombre: c.nombre, descripcion: c.descripcion, estatus: c.estatus };
- else if (accion === "alta_producto") datos = { idNegocio: id, nombre: c.nombre, descripcion: c.descripcion };
- else if (accion === "alta_negocio") datos = { idPersona: id, negocio: { nombre: c.nombre, giro: c.giro, personas: c.personas, ubicacion: c.ubicacion }, producto: { nombre: c.producto } };
- else datos = { id: id };
- b.disabled = true;
- try {
- const r = await api(accion, datos);
- mostrarAlerta(r.mensaje, r.ok ? "ok" : "err");
- if (r.ok && accion !== "enviar_correo") {
- const y = window.scrollY;
- await cargarPersona($("actDetalle").dataset.persona);
- window.scrollTo(0, y);
- }
- } catch (err) { errorDeRed(err); }
- b.disabled = false;
- if (!$("pActualizar").classList.contains("hidden")) window.scrollTo({ top: 0, behavior: "smooth" });
- });
+    async function prepararRegistro() {
+      $("registroFormulario").classList.remove("hidden");
+      $("registroDuplicado").classList.add("hidden");
+      $("registroResultado").classList.add("hidden");
+      $("r_aviso_link").innerHTML = AVISO_URL ? ` (<a href="${esc(AVISO_URL)}" target="_blank" rel="noopener">ver aviso</a>)` : "";
+      try {
+        const L = await cargarListas();
+        $("r_tipo").innerHTML = opciones(L.tipos, "Invitado");
+        $("r_giro").innerHTML = opciones(L.giros, "", "Selecciona...");
+        $("r_personas").innerHTML = opciones(L.rangos, "", "Selecciona...");
+      } catch (err) { errorDeRed(err); }
+    }
+    function alternarOtroGiro() { $("r_giro_otro_caja").classList.toggle("hidden", $("r_giro").value !== "Otro"); }
+    function limpiarRegistro() {
+      ["r_nombre", "r_telefono", "r_correo", "r_negocio", "r_ubicacion", "r_producto", "r_descripcion", "r_giro_otro"].forEach(id => $(id).value = "");
+      $("r_aviso").checked = false; $("r_publicar").checked = false;
+      $("r_giro").value = ""; $("r_personas").value = ""; $("r_giro_otro_caja").classList.add("hidden");
+    }
+    async function guardarRegistro(forzar) {
+      limpiarAlerta();
+      let giro = $("r_giro").value;
+      if (giro === "Otro" && $("r_giro_otro").value.trim()) giro = "Otro: " + $("r_giro_otro").value.trim();
+      const datos = {
+        forzar: !!forzar,
+        persona: { nombre: $("r_nombre").value, telefono: $("r_telefono").value, correo: $("r_correo").value, tipo: $("r_tipo").value,
+          aceptaAviso: $("r_aviso").checked, aceptaPublicar: $("r_publicar").checked },
+        negocio: { nombre: $("r_negocio").value, giro: giro, personas: $("r_personas").value, ubicacion: $("r_ubicacion").value },
+        producto: { nombre: $("r_producto").value, descripcion: $("r_descripcion").value }
+      };
+      try {
+        const r = await api("alta_persona", datos);
+        $("registroDuplicado").classList.add("hidden");
+        if (r.tipo === "duplicado") {
+          $("registroDuplicado").classList.remove("hidden");
+          $("registroDuplicado").innerHTML = `<div class="alerta dup" style="margin-top:12px;">${esc(r.mensaje)}</div>
+            <button class="btn btn-secondary" style="margin-bottom:8px;" onclick="abrirActualizarDe('${esc(r.existente.id)}')">Abrir su registro para editarlo</button>
+            <button class="btn btn-soft" onclick="guardarRegistro(true)">Es otra persona: registrar de todos modos</button>`;
+          return;
+        }
+        if (!r.ok) { mostrarAlerta(r.mensaje, "err"); return; }
+        const estados = { enviado: "Se envió su QR por correo.", sin_correo: "No dejó correo: muéstrale o envíale este QR.",
+          sin_cuota: "No se pudo enviar el correo (límite diario). Muéstrale este QR.", error: "No se pudo enviar el correo. Muéstrale este QR." };
+        $("registroFormulario").classList.add("hidden");
+        const res = $("registroResultado");
+        res.classList.remove("hidden");
+        res.innerHTML = `<div class="alerta ok" style="margin-top:12px;">${esc(r.mensaje)}</div>
+          <p class="nota">${esc(estados[r.correo] || "")}</p>
+          <div class="qr-area" style="border-top:none; margin-top:0;"><div><strong>${esc(r.persona.id)} · ${esc(r.persona.nombre)}</strong></div>
+          <img src="https://quickchart.io/qr?text=${encodeURIComponent(r.persona.id)}&size=300" alt="QR" /></div>
+          <button class="btn btn-secondary" style="margin-top:12px;" onclick="abrirActualizarDe('${esc(r.persona.id)}')">Agregar otro negocio o producto</button>
+          <div class="grid-2" style="margin-top:10px;">
+          <button class="btn btn-primary" onclick="prepararRegistro(); limpiarRegistro();">Nuevo registro</button>
+          <button class="btn btn-soft" onclick="irA('p1')">Inicio</button></div>`;
+        limpiarRegistro();
+      } catch (err) { errorDeRed(err); }
+    }
 
- /* ---------- Evento y resultados ---------- */
- async function guardarEvento() {
- limpiarAlerta();
- const datos = { titulo: $("e_titulo").value, tema: $("e_tema").value, fecha: $("e_fecha").value, hora: $("e_hora").value,
- sede: $("e_sede").value, estatus: $("e_estatus").value, esperado: $("e_esperado").value, notas: $("e_notas").value };
- try {
- const r = await api("alta_evento", datos);
- mostrarAlerta(r.mensaje, r.ok ? "ok" : "err");
- if (r.ok) ["e_titulo", "e_tema", "e_hora", "e_sede", "e_esperado", "e_notas"].forEach(id => $(id).value = "");
- } catch (err) { errorDeRed(err); }
- }
- async function cargarResultados() {
- try {
- const r = await api("p5");
- if (!r.ok) { mostrarAlerta(r.mensaje, "err"); return; }
- $("kpiPersonas").textContent = r.personas.activas;
- $("kpiNegocios").textContent = r.negocios.activos;
- $("kpiProductos").textContent = r.productos;
- $("listaEventos").innerHTML = r.eventos.length ? r.eventos.map(e =>
- `<div class="item-fila"><strong>${esc(e.titulo)}</strong> · ${esc(e.fecha)} · ${esc(e.estatus)}<br>Asistieron: <strong>${e.participacion}</strong>${e.esperado ? " de " + e.esperado + " esperados" : ""}</div>`).join("") : "Aún no hay eventos.";
- $("listaGiros").innerHTML = r.giros.length ? r.giros.map(g =>
- `<div class="item-fila">${esc(g.giro)}: <strong>${g.negocios}</strong></div>`).join("") : "Aún no hay negocios.";
- } catch (err) { errorDeRed(err); }
- }
+    let tAct = null;
+    function buscarParaActualizar() {
+      clearTimeout(tAct);
+      tAct = setTimeout(async () => {
+        const q = $("actTexto").value.trim();
+        const caja = $("actLista");
+        if (q.length < 2) { caja.innerHTML = ""; return; }
+        try {
+          const r = await api("buscar_personas", { texto: q });
+          caja.innerHTML = r.personas.length ? r.personas.map(p =>
+            `<div class="fila"><div><div class="n">${esc(p.nombre)}</div><div class="t">${esc(p.id)}${p.negocios.length ? " · " + esc(p.negocios.join(", ")) : ""}</div></div>
+            <button class="btn btn-secondary btn-mini" data-abrir="${esc(p.id)}">Abrir</button></div>`).join("") : `<p class="nota">Sin resultados.</p>`;
+        } catch (err) { errorDeRed(err); }
+      }, 350);
+    }
+    $("actLista").addEventListener("click", ev => {
+      const b = ev.target.closest("button[data-abrir]");
+      if (b) { $("actLista").innerHTML = ""; cargarPersona(b.dataset.abrir); }
+    });
+    async function abrirActualizarDe(id) {
+      irA("pActualizar");
+      await cargarPersona(id);
+    }
+    async function cargarPersona(id) {
+      try {
+        const L = await cargarListas();
+        const r = await api("obtener_persona", { id: id });
+        if (!r.ok) { mostrarAlerta(r.mensaje, "err"); return; }
+        const p = r.persona;
+        const si = v => String(v) === "Sí";
+        const negociosHtml = r.negocios.map(n => `
+          <div class="caja" data-caja>
+            <div class="n" style="font-weight:700;">Negocio ${esc(n.id)}</div>
+            <label>Nombre</label><input data-f="nombre" value="${esc(n.nombre)}" />
+            <div class="grid-2">
+              <div><label>Giro</label><select data-f="giro">${opciones(L.giros, n.giro)}</select></div>
+              <div><label>Personas</label><select data-f="personas">${opciones(L.rangos, n.personas, "—")}</select></div>
+            </div>
+            <label>Ubicación</label><input data-f="ubicacion" value="${esc(n.ubicacion)}" />
+            <label>Estatus</label><select data-f="estatus">${opciones(["Activo", "Baja"], n.estatus)}</select>
+            <button class="btn btn-secondary" style="margin-top:10px;" data-accion="guardar_negocio" data-id="${esc(n.id)}">Guardar negocio</button>
+            <div class="sub" style="font-size:14px;">Catálogo</div>
+            ${n.productos.map(pr => `
+              <div class="caja" data-caja>
+                <input data-f="nombre" value="${esc(pr.nombre)}" />
+                <input data-f="descripcion" value="${esc(pr.descripcion)}" placeholder="Descripción" style="margin-top:6px;" />
+                <div class="manual-row"><select data-f="estatus">${opciones(["Activo", "Baja"], pr.estatus)}</select>
+                <button class="btn btn-soft btn-mini" data-accion="guardar_producto" data-id="${esc(pr.id)}">Guardar</button></div>
+              </div>`).join("")}
+            <div class="caja" data-caja>
+              <label style="margin-top:0;">Agregar producto o servicio</label>
+              <input data-f="nombre" placeholder="Producto o servicio" />
+              <input data-f="descripcion" placeholder="Descripción" style="margin-top:6px;" />
+              <button class="btn btn-soft" style="margin-top:8px;" data-accion="alta_producto" data-id="${esc(n.id)}">Agregar al catálogo</button>
+            </div>
+          </div>`).join("");
+        $("actDetalle").innerHTML = `
+          <div class="caja" data-caja>
+            <div class="n" style="font-weight:700;">${esc(p.nombre)} · ${esc(p.id)}</div>
+            <label>Nombre</label><input data-f="nombre" value="${esc(p.nombre)}" />
+            <div class="grid-2">
+              <div><label>Teléfono</label><input data-f="telefono" type="tel" value="${esc(p.telefono)}" /></div>
+              <div><label>Correo</label><input data-f="correo" type="email" value="${esc(p.correo)}" /></div>
+            </div>
+            <div class="grid-2">
+              <div><label>Participación</label><select data-f="tipo">${opciones(L.tipos, p.tipo)}</select></div>
+              <div><label>Estatus</label><select data-f="estatus">${opciones(["Activa", "Baja"], p.estatus)}</select></div>
+            </div>
+            <label>Acepta aparecer en la Video Red</label>
+            <select data-f="aceptaPublicar">${opciones(["Sí", "No"], si(p.aceptaPublicar) ? "Sí" : "No")}</select>
+            <p class="nota">Aviso de privacidad aceptado: ${esc(p.aceptaAviso || "No")}</p>
+            <div class="grid-2" style="margin-top:10px;">
+              <button class="btn btn-secondary" data-accion="guardar_persona" data-id="${esc(p.id)}">Guardar persona</button>
+              <button class="btn btn-soft" data-accion="enviar_correo" data-id="${esc(p.id)}">Reenviar QR por correo</button>
+            </div>
+          </div>
+          <div class="sub">Negocios</div>
+          ${negociosHtml}
+          <div class="caja" data-caja>
+            <div class="n" style="font-weight:700;">Agregar otro negocio</div>
+            <label>Nombre del negocio</label><input data-f="nombre" />
+            <div class="grid-2">
+              <div><label>Giro</label><select data-f="giro">${opciones(L.giros, "", "Selecciona...")}</select></div>
+              <div><label>Personas</label><select data-f="personas">${opciones(L.rangos, "", "Selecciona...")}</select></div>
+            </div>
+            <label>Ubicación</label><input data-f="ubicacion" />
+            <label>Primer producto o servicio</label><input data-f="producto" />
+            <button class="btn btn-primary" style="margin-top:10px;" data-accion="alta_negocio" data-id="${esc(p.id)}">Agregar negocio</button>
+          </div>`;
+        $("actDetalle").dataset.persona = p.id;
+      } catch (err) { errorDeRed(err); }
+    }
+    function leerCampos(caja) {
+      const o = {};
+      caja.querySelectorAll(":scope > [data-f], :scope > .grid-2 [data-f], :scope > .manual-row [data-f]").forEach(el => { o[el.dataset.f] = el.value; });
+      return o;
+    }
+    $("actDetalle").addEventListener("click", async ev => {
+      const b = ev.target.closest("button[data-accion]");
+      if (!b) return;
+      const caja = b.closest("[data-caja]");
+      const c = leerCampos(caja), accion = b.dataset.accion, id = b.dataset.id;
+      let datos;
+      if (accion === "guardar_persona") datos = { id: id, nombre: c.nombre, telefono: c.telefono, correo: c.correo, tipo: c.tipo, estatus: c.estatus, aceptaPublicar: c.aceptaPublicar === "Sí" };
+      else if (accion === "guardar_negocio") datos = { id: id, nombre: c.nombre, giro: c.giro, personas: c.personas === "—" ? "" : c.personas, ubicacion: c.ubicacion, estatus: c.estatus };
+      else if (accion === "guardar_producto") datos = { id: id, nombre: c.nombre, descripcion: c.descripcion, estatus: c.estatus };
+      else if (accion === "alta_producto") datos = { idNegocio: id, nombre: c.nombre, descripcion: c.descripcion };
+      else if (accion === "alta_negocio") datos = { idPersona: id, negocio: { nombre: c.nombre, giro: c.giro, personas: c.personas, ubicacion: c.ubicacion }, producto: { nombre: c.producto } };
+      else datos = { id: id };
+      b.disabled = true;
+      try {
+        const r = await api(accion, datos);
+        mostrarAlerta(r.mensaje, r.ok ? "ok" : "err");
+        if (r.ok && accion !== "enviar_correo") {
+          const y = window.scrollY;
+          await cargarPersona($("actDetalle").dataset.persona);
+          window.scrollTo(0, y);
+        }
+      } catch (err) { errorDeRed(err); }
+      b.disabled = false;
+      if (!$("pActualizar").classList.contains("hidden")) window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
- (function iniciarApp() {
- if (API_URL.indexOf("PEGA_AQUI") >= 0) {
- mostrar("pLogin");
- mostrarAlerta("Falta configurar la dirección del servidor (API_URL) en el archivo index.html.", "err");
- return;
- }
- if (CLAVE) irA("p1"); else mostrar("pLogin");
- })();
- </script>
+    async function guardarEvento() {
+      limpiarAlerta();
+      const datos = { titulo: $("e_titulo").value, tema: $("e_tema").value, fecha: $("e_fecha").value, hora: $("e_hora").value,
+        sede: $("e_sede").value, estatus: $("e_estatus").value, esperado: $("e_esperado").value, notas: $("e_notas").value };
+      try {
+        const r = await api("alta_evento", datos);
+        mostrarAlerta(r.mensaje, r.ok ? "ok" : "err");
+        if (r.ok) ["e_titulo", "e_tema", "e_hora", "e_sede", "e_esperado", "e_notas"].forEach(id => $(id).value = "");
+      } catch (err) { errorDeRed(err); }
+    }
+    async function cargarResultados() {
+      try {
+        const r = await api("p5");
+        if (!r.ok) { mostrarAlerta(r.mensaje, "err"); return; }
+        $("kpiPersonas").textContent = r.personas.activas;
+        $("kpiNegocios").textContent = r.negocios.activos;
+        $("kpiProductos").textContent = r.productos;
+        $("listaEventos").innerHTML = r.eventos.length ? r.eventos.map(e =>
+          `<div class="item-fila"><strong>${esc(e.titulo)}</strong> · ${esc(e.fecha)} · ${esc(e.estatus)}<br>Asistieron: <strong>${e.participacion}</strong>${e.esperado ? " de " + e.esperado + " esperados" : ""}</div>`).join("") : "Aún no hay eventos.";
+        $("listaGiros").innerHTML = r.giros.length ? r.giros.map(g =>
+          `<div class="item-fila">${esc(g.giro)}: <strong>${g.negocios}</strong></div>`).join("") : "Aún no hay negocios.";
+      } catch (err) { errorDeRed(err); }
+    }
+
+    (function iniciarApp() {
+      if (API_URL.indexOf("PEGA_AQUI") >= 0) {
+        mostrar("pLogin");
+        mostrarAlerta("Falta configurar la dirección del servidor (API_URL) en el archivo index.html.", "err");
+        return;
+      }
+      if (CLAVE) irA("p1"); else mostrar("pLogin");
+    })();
+  </script>
 </body>
 </html>
